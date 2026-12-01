@@ -19,9 +19,9 @@ Authors:
 ## 📋 What is the problem?
 Automatic evaluation methods, such as LLM-as-a-Judge methods, are often validated by comparing them to human evaluations using agreement or correlation scores. However, there's no consensus on which metric to use.
 
-This package offers a comprehensive suite to compute various **Inter-Rater Agreement (IRA)** metrics (Krippendorff's $\alpha$, Fleiss's $\kappa$, Randolph's $\kappa$, and percentage agreement) as well as **rank correlation** metrics for ordinal datasets (Spearman's $\rho$ and Kendall's $\tau$), alongside binned Jensen-Shannon divergence ($JS_b$), to help you diagnose issues with automatic evaluation.
+This package offers a comprehensive suite to compute various **Inter-Rater Agreement (IRA)** metrics (Krippendorff's $\alpha$, Fleiss's $\kappa$, Randolph's $\kappa$, and percentage agreement) as well as **rank correlation** metrics for ordinal datasets (Spearman's $\rho$ and Kendall's $\tau$), alongside a binned Jensen-Shannon distance ($JS_b$ in the implementation), to help you diagnose issues with automatic evaluation.
 
-> **Terminology note (IRA vs. statistical correlation):** Metrics such as Krippendorff's $\alpha$, Fleiss's $\kappa$, Randolph's $\kappa$, and percentage agreement are **Inter-Rater Agreement (IRA)** metrics designed for multi-rater consistency and chance-adjusted agreement, which are distinct from **statistical correlation** metrics (Pearson's $r$, Spearman's $\rho$, and Kendall's $\tau$; Spearman's $\rho$ and Kendall's $\tau$ are also computed here for ordinal datasets). For a proposed CC BY 4.0 terminology revision of the paper and discussion of statistical correlations under human uncertainty, see [`paper_ira_revision/`](paper_ira_revision/), [`paper_ira_revision/ATTRIBUTION_AND_CHANGES.md`](paper_ira_revision/ATTRIBUTION_AND_CHANGES.md), [`paper_ira_revision/original_to_revised.diff`](paper_ira_revision/original_to_revised.diff), and [upstream Issue #3](https://github.com/amazon-science/BeyondCorrelation/issues/3). Python module names, functions, and CLI flags in `beyond_correlation/` are kept unchanged for backwards compatibility.
+> **Terminology note (IRA vs. statistical correlation):** Metrics such as Krippendorff's $\alpha$, Fleiss's $\kappa$, Randolph's $\kappa$, and percentage agreement are **Inter-Rater Agreement (IRA)** metrics that quantify label agreement. The $\alpha$ and $\kappa$ coefficients adjust for chance; percentage agreement does not. These measures are distinct from **statistical correlation** metrics (Pearson's $r$, Spearman's $\rho$, and Kendall's $\tau$; Spearman's $\rho$ and Kendall's $\tau$ are also computed here for ordinal datasets). For a proposed CC BY 4.0 terminology revision of the paper and discussion of statistical correlations under human uncertainty, see [`paper_ira_revision/`](paper_ira_revision/), [`paper_ira_revision/ATTRIBUTION_AND_CHANGES.md`](paper_ira_revision/ATTRIBUTION_AND_CHANGES.md), [`paper_ira_revision/original_to_revised.diff`](paper_ira_revision/original_to_revised.diff), and [upstream Issue #3](https://github.com/amazon-science/BeyondCorrelation/issues/3). Python module names, functions, and CLI flags in `beyond_correlation/` are kept unchanged for backwards compatibility.
 
 ## 🔍 Key Insights from Our Work
 We uncover two critical observations about the relationship between human and machine evaluations:
@@ -39,7 +39,9 @@ We recommend you to try GEval example first:
 PYTHONPATH=. python3 examples/geval_example.py 
 ```
 
-The script will download the [SummEval](https://github.com/Yale-LILY/SummEval) dataset and [GEval](https://github.com/nlpyang/geval) results, then compute inter-rater agreement (ordinal Krippendorff's $\alpha$), rank correlation (Spearman's $\rho$, Kendall's $\tau$), and binned Jensen-Shannon divergence between machine labels and human labels.
+The script will download the [SummEval](https://github.com/Yale-LILY/SummEval) dataset and [GEval](https://github.com/nlpyang/geval) results, then compute inter-rater agreement (ordinal Krippendorff's $\alpha$), rank correlation (Spearman's $\rho$, Kendall's $\tau$), and a binned Jensen-Shannon distance between machine labels and human labels.
+
+The implementation averages per-bin Jensen-Shannon distances (the square roots of divergences, using natural logarithms). This differs from the paper's Equation (2), which averages base-2 divergences; the [adaptation notes](paper_ira_revision/ATTRIBUTION_AND_CHANGES.md) document this inherited discrepancy.
 
 Running the script, you will get the visualization of human labels and machine labels binned by human label median. And the Jensen-Shannon distance introduced in our paper will also be visualized in the figure.
 ![image](misc/geval_dist_pie.png)
@@ -56,7 +58,7 @@ Besides visualization, the script will also compute various inter-rater agreemen
 
 
 ### More Examples
-For other examples, you will first setup AWS Bedrock access, in order to generate machine labels using LLMs. 
+For other examples, you will first set up AWS Bedrock access, in order to generate machine labels using LLMs.
 
 You can produce results for datasets on [JudgeBench](https://github.com/dmg-illc/JUDGE-BENCH) using the following command.
 
@@ -101,5 +103,5 @@ See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more inform
 
 ## License
 
-This project is licensed under the Apache-2.0 License.
+The software is licensed under the Apache-2.0 License. The paper adaptation in [`paper_ira_revision/`](paper_ira_revision/) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its bundled third-party style files retain their existing notices.
 
