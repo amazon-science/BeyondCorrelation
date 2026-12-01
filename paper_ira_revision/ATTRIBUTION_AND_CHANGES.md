@@ -36,4 +36,4 @@ All seven original authors and their affiliations are preserved unchanged; no ne
 
 ## Unchanged Artifacts
 
-All original numeric results in Tables 1–13, all original equations (Eqs. 1–3), all figure files in `images/` and `misc/`, and the entire Python package (`beyond_correlation/`, `examples/`, `setup.py`) are **completely unchanged**.
+All original numeric results in Tables 1–13, all original equations (Eqs. 1–2 in Section 3.2 and the percentage-agreement equation in Appendix A.4, now numbered Eq. 5 following the addition of Eqs. 3–4 in Section 4.4), all figure files in `images/` and `misc/`, and the entire Python package (`beyond_correlation/`, `examples/`, `setup.py`) are **completely unchanged**.

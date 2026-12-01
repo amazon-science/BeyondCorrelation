@@ -26,25 +26,25 @@ This package offers a comprehensive suite to compute various **Inter-Rater Agree
 ## 🔍 Key Insights from Our Work
 We uncover two critical observations about the relationship between human and machine evaluations:
 
-1. When human labels are inconsistent or uncertain (e.g., opinions or preferences), machines can appear to correlate better with the majority human label than humans themselves!
+1. When human labels are inconsistent or uncertain (e.g., opinions or preferences), machines can appear to achieve higher inter-rater agreement with the majority human label than humans do with each other!
 2. This gives a false impression that automatic evaluations are as good as or better than human agreement.
-When human labels are consistent, the machine-human correlation drops significantly below human-to-human (HH) agreement.
+When human labels are consistent, machine-to-human (HM) agreement drops significantly below human-to-human (HH) agreement.
 
 ## 🚀 Getting Started
 
 ### GEval Example
 We recommend you to try GEval example first:
 
-```base
+```bash
 PYTHONPATH=. python3 examples/geval_example.py 
 ```
 
-The script will download [SummEval](https://github.com/Yale-LILY/SummEval) dataset and [GEval](https://github.com/nlpyang/geval) results, then compute the correlation between machine labels and human labels. 
+The script will download the [SummEval](https://github.com/Yale-LILY/SummEval) dataset and [GEval](https://github.com/nlpyang/geval) results, then compute inter-rater agreement (ordinal Krippendorff's $\alpha$), rank correlation (Spearman's $\rho$, Kendall's $\tau$), and binned Jensen-Shannon divergence between machine labels and human labels.
 
-Running the script, you will get the visualization of human labels and machine labels binned by human label median. And the Jason Shannon distance introduced in our paper will also be visualized in the figure. 
+Running the script, you will get the visualization of human labels and machine labels binned by human label median. And the Jensen-Shannon distance introduced in our paper will also be visualized in the figure.
 ![image](misc/geval_dist_pie.png)
 
-Besides visualization, the script will also compute various correlation metrics, on data subsets that selected by the human label uncertainty. 
+Besides visualization, the script will also compute various inter-rater agreement (IRA) and rank correlation metrics on data subsets selected by human label uncertainty.
 
 | name                                            | proportion | size | H_median_dispersion | M_median_dispersion | krippendorff_HH | krippendorff_MM | krippendorff_H-median_M-median | ... |
 |-------------------------------------------------|------------|------|---------------------|---------------------|-----------------|-----------------|--------------------------------|-----|
