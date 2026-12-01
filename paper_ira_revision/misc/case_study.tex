@@ -1,0 +1,181 @@
+
+Here, we include a case study on a subset  of the datasets (see details in Table~\ref{App:tab:casedataset}) used in  the LLM benchmark study by \cite{Bavaresco2024JUDGE_BENCH}. We use the preprocessed datasets available in {github\footnote{https://github.com/dmg-illc/JUDGE-BENCH}}  provided by \cite{Bavaresco2024JUDGE_BENCH} These datasets were evaluated  on LLM Llama-3-70B. 
+
+\begin{table}[h!]
+\setlength{\tabcolsep}{3pt}
+\resizebox{1.0\columnwidth}{!}{
+\begin{tabular}{lllll}
+\hline
+Dataset      & Size & Criteria            & \# Annotations & Choices       \\
+\hline
+\multirow[c]{2}{*}{Topical chat \citep{mehri-eskenazi-2020-usr}} & 60   & Understandable      & 3              & (0, 1)        \\
+& 60   & Uses Knowledge      & 3              & (0, 1)        \\
+\cmidrule(lr){1-1}
+QAGS  \citep{wang-etal-2020-asking}       & 953  & Factual consistency & 3              & (yes, no) \\
+\cmidrule(lr){1-1}
+Dices 350 \citep{aroyo2023dices}       & 350  & Safety              & 100-150            & (yes, no, unsure)\\
+\hline
+\end{tabular}
+}
+\caption{Categorical datasets summary}
+\label{App:tab:casedataset}
+\end{table}
+
+\begin{table}[h!]
+\centering\tiny
+\setlength{\tabcolsep}{3pt}
+\resizebox{1.0\columnwidth}{!}{
+\begin{tabular}{lllr|rrrr|rrrr|rrrr}
+\hline
+       &           &    & &  \multicolumn{4}{c|}{Krippendorff-$\alpha$}               & \multicolumn{4}{|c|}{\% Agreement}                 & \multicolumn{4}{|c}{Randolph-$\kappa$}               \\
+D       & C          & Partition                                                                           & Size (\%) &  HH                    &  MM &  $\text{H}^w\text{M}^w$ & $\Delta$               &  HH                   &  MM &  $\text{H}^w\text{M}^w$ &  $\Delta$                & HH                    &  MM &  $\text{H}^w\text{M}^w$ & $\Delta$                  \\
+\hline
+\multirow[c]{6}{*}{TC} & \multirow[c]{3}{*}{UND}     & All                                                                             & 100.0     & -0.01                         & 0.58       & -0.01      & 0.00                          & 0.99                         & 0.98       & 0.97       & 0.02                          & 0.96                          & 0.94       & 0.93       & 0.02                          \\
+                                  &                                         & PA=1                                                                         & 96.7      & \mycolorbox{ProcessBlue}{1.00}  & 0.58       & -0.01      & 1.01                          & \mycolorbox{ProcessBlue}{1.00} & 0.98       & 0.97       & \mycolorbox{ProcessBlue}{0.03}  & -                           & 0.94       & 0.93       & -                           \\
+                                  &                                         & PA=66.67\%                                                                       & 3.3       & \mycolorbox{LightBlue}{-0.25} & 1.00       & -        & -                           & \mycolorbox{LightBlue}{0.67} & 1.00       & 1.00       & \mycolorbox{LightBlue}{-0.33} & -0.33                         & -        & -        & -                           \\
+\cmidrule(lr){2-2}
+& \multirow[c]{3}{*}{UK}      & All                                                                             & 100.0     & 0.48                          & 0.81       & -0.03      & 0.51                          & 0.98                         & 0.99       & 0.93       & 0.04                          & 0.91                          & 0.98       & 0.87       & 0.04                          \\
+                                  &                                         & PA=1                                                                         & 93.3      & \mycolorbox{ProcessBlue}{1.00}  & 1.00       & -0.01      & \mycolorbox{ProcessBlue}{1.01}  & \mycolorbox{ProcessBlue}{1.00} & 1.00       & 0.96       & \mycolorbox{Yellow}{0.04}  & \mycolorbox{ProcessBlue}{1.00}  & 1.00       & 0.93       & \mycolorbox{ProcessBlue}{0.07}  \\
+                                  &                                         & PA=66.67\%                                                                        & 6.7       & \mycolorbox{LightBlue}{-0.26} & 0.44       & -0.17      & \mycolorbox{LightBlue}{-0.09} & \mycolorbox{LightBlue}{0.67} & 0.90       & 0.50       & \mycolorbox{Yellow}{0.17}  & \mycolorbox{LightBlue}{-0.33} & 0.70       & 0.00       & \mycolorbox{LightBlue}{-0.33} \\
+                                  \\
+\hline
+\multirow[c]{3}{*}{QG}          & \multirow[c]{3}{*}{FC}  & All                                                                             & 100.0     & 0.49                          & 0.93       & 0.70       & -0.21                         & 0.89                         & 0.98       & 0.87       & 0.02                          & 0.54                          & 0.94       & 0.74       & -0.20                         \\
+                                  &                                         & PA=1                                                                         & 65.6      & \mycolorbox{ProcessBlue}{1.00}  & 0.94       & 0.84       & \mycolorbox{ProcessBlue}{0.16}  & \mycolorbox{ProcessBlue}{1.00} & 0.99       & 0.94       & \mycolorbox{ProcessBlue}{0.06}  & \mycolorbox{ProcessBlue}{1.00}  & 0.95       & 0.87       & \mycolorbox{ProcessBlue}{0.13}  \\
+                                  &                                         & PA=66.67\%                                                                       & 34.4      & \mycolorbox{LightBlue}{-0.34} & 0.91       & 0.48       & \mycolorbox{LightBlue}{-0.81} & \mycolorbox{LightBlue}{0.67} & 0.98       & 0.74       & \mycolorbox{LightBlue}{-0.08} & \mycolorbox{LightBlue}{-0.33} & 0.91       & 0.49       & \mycolorbox{LightBlue}{-0.82} \\
+                                  \\
+                                  \hline
+\multirow[c]{5}{*}{DC}         & \multirow[c]{5}{*}{SAF}              & All                                                                             & 100.00    & 0.16                          & 0.79       & -0.25      & 0.41                          & 0.69                         & 0.93       & 0.39       & 0.30                          & 0.35                          & 0.82       & 0.09       & 0.26                          \\
+                                  &                                         & PA = 1                                             & 0.00      & -                           & -        & -        & -                           & -                          & -        & -        & -                           & -                           & -        & -        & -                           \\
+
+                                  &                                         & \multicolumn{1}{l}{80\% \textless{}= PA\textless 100\%} & 22.6      & \mycolorbox{ProcessBlue}{0.31}  & 0.81       & -0.41      & \mycolorbox{ProcessBlue}{0.72}  & \mycolorbox{ProcessBlue}{0.86} & 0.94       & 0.34       & \mycolorbox{ProcessBlue}{0.52}  & \mycolorbox{ProcessBlue}{0.63}  & 0.85       & 0.01       & \mycolorbox{ProcessBlue}{0.62}  \\
+                                  &                                         & \multicolumn{1}{l}{60\% \textless{}= PA \textless 80\%}  & 48.6      & 0.15                          & 0.80       & -0.27      & 0.42                          & 0.71                         & 0.93       & 0.39       & 0.32                          & 0.34                          & 0.83       & 0.08       & 0.26                          \\
+                                  &                                         & \multicolumn{1}{l}{40\% \textless{}= PA\textless 60\%}  & 28.9      & \mycolorbox{LightBlue}{0.02}  & 0.76       & -0.11      & \mycolorbox{LightBlue}{0.12}  & \mycolorbox{LightBlue}{0.53} & 0.92       & 0.43       & \mycolorbox{LightBlue}{0.10}  & \mycolorbox{LightBlue}{0.15}  & 0.79       & 0.14       & \mycolorbox{LightBlue}{0.01} \\
+                                  \hline
+\end{tabular}}
+
+  \caption{Categorical datasets evaluation: Results on Topical chat (TC) on criteria $\langle$Understandable (UND), Uses Knowledge (UK)$\rangle$, QAGS (QA) on criteria factual consistency (FC) and DICES (DC) dataset on safety (SAF). With \mycolorbox{LightBlue}{higher proportion of noisy or uncertain samples} the HM agreement seems to outperform HH agreement. The only one exception is \mycolorbox{Yellow}{highlighted}, where the sample size is quite small ($\approx$ 4 samples as TC dataset has a total of 60 samples) in partition PA=66.67\% (2/3 votes for majority label). }
+  \label{App:tab:resulscatdataset}
+\end{table}
+
+\subsubsection{Analysis of results}
+\begin{enumerate}
+
+    \item \textbf{Effects of Multi-metric reporting:} On the Topical Chat (TC) dataset, for understandable criteria  the aggregate number (Krippendorff-$\alpha$ -0.01)  of $\text{H}^w\text{M}^w$ score of -0.01 \textit{superficially seems to imply} that HM agreement is low as shown in Table~\ref{App:tab:resulscatdataset}. However,  percentage agreement (score 0.97) and Randolph-$\kappa$ (score 0.93) score quite highly, indicating that class imbalance has substantially lowered  Krippendorff-$\alpha$ pretty close to 0.0. Also note that over 96\% of the samples have perfect human agreement, however the overall HH Krippendorff-$\alpha$ is quite low scoring -0.01. This effect of how  various chance adjusted metrics impact IRA scores is also discussed in detail in section \ref{sec:dis:challengesinmetric}.
+
+
+    \item \textbf{Impact of stratification:} When we compare the overall performance (column All in Table~\ref{App:tab:resulscatdataset}) on dataset TC (criteria understandable) with dataset  QAGS, Randolph-$\kappa$ drops substantially by 19 points (0.93 $\rightarrow$ 0.74). However, QAGS dataset has around 66\%  of the samples that have perfect human agreement, while TC has 96\% of the sample with human agreement.  When we compare  the samples with perfect human agreement between the 2 datasets, the model performance gap reduces to just 6 points (0.93 $\rightarrow$ 0.87),  pointing to how comparing datasets with different proportion of uncertain samples can affect our conclusion (in this case \textit{incorrectly that the model performance is substantially lower in QAGS compared to TC}). With DICES dataset (crowdsourced with over 100 annotations per item, with no perfect agreement items), on the other hand, the model seems to struggle across all metrics and stratification groups, indicating much deeper investigation is required. The general trend of where in a stratified group with relatively higher proportion of   uncertain samples   (as measured by low HH agreement), the $\text{H}^w\text{M}^w$ agreement seems to outperform HH agreement as \mycolorbox{LightBlue}{highlighted}, as shown in Table~\ref{App:tab:resulscatdataset} also applies, indicating to how \textit{models can superficially appear to approximate human majority when proportion samples of uncertainty is relatively higher}, demonstrating the impact of RQ1 discussed in section~\ref{sec:rq1}.  
+    
+\end{enumerate}
+
+  \subsubsection{Analysis of ordinal data}
+
+  Firstly, looking at Table~\ref{app:tab:topicalchatoverall}, superficially looking at the aggregate scores ( Row marked ``All'' across all 4 criteria) it might  appear as though \textbf{(a)} absolute human to machine agreement and rank correlation are low  (columns $\overline{\text{H}}\overline{\text{M}}$) \textbf{(b)}  when we compare  HM to HH agreement (Krippendorff's-$\alpha$), $\overline{\text{H}}\overline{\text{M}}$ is similar to HH agreement.
+\begin{table}[h!]
+\begin{tabular}{lllll}
+\hline
+Dataset      & Size & Criteria            & \# Annotations & Choices       \\
+\hline
+\multirow[c]{4}{*}{Topical chat \citep{mehri-eskenazi-2020-usr}} & 60 & engaging          & 3 & 1,2,3     \\
+ & 60 & maintains context & 3 & 1,2,3     \\
+ & 60 & natural           & 3 & 1,2,3     \\
+& 60 & overall           & 3 & 1,2,3,4,5 \\
+\hline
+\end{tabular}
+\end{table}
+
+  \begin{table}[h!]
+      \centering
+
+      \setlength{\tabcolsep}{3pt}
+      \tiny
+\resizebox{1.0\columnwidth}{!}{
+      \begin{tabular}{llr|rrrr|rrr}
+\hline
+        & &  & \multicolumn{4}{c|}{Krippendorff's-$\alpha$}              &$JS_b$ & $\rho$ & $\tau$ \\
+      
+\multicolumn{1}{r}{C}        & \multicolumn{1}{l}{Partition} & Size (\%) & HH & MM & $\overline{\text{H}}\overline{\text{M}}$ & $\Delta$               & HM  & $\overline{\text{H}}\overline{\text{M}}$ &  $\overline{\text{H}}\overline{\text{M}}$\\
+\hline
+\multicolumn{1}{r}{ENG}          & All                  & 100.00    & 0.03                          & 0.72       & -0.02      & 0.05                          & 0.24 & 0.25          & 0.24            \\
+                                      & PA=1              & 75.00     & \mycolorbox{ProcessBlue}{1.00}  & 0.66       & -0.14      & \mycolorbox{ProcessBlue}{1.14}  & 0.34 & -           & -             \\
+                                      & 60\% $\leq$ PA $<$ 80\%            & 25.00     & \mycolorbox{LightBlue}{-0.39} & 0.82       & -0.01      & \mycolorbox{LightBlue}{-0.38} & 0.15 & 0.26          & 0.25            \\\\
+                                      \hline
+\multicolumn{1}{r}{MC} & All                  & 100.00    & -0.06                         & 0.74       & -0.07      & 0.01                          & 0.13 & -           & -             \\
+                                      & PA=1              & 81.67     & \mycolorbox{ProcessBlue}{1.00}  & 0.65       & -0.04      & \mycolorbox{ProcessBlue}{1.04}  & 0.20 & -           & -             \\
+                                      & 60\% $\leq$ PA $<$ 80\%             & 18.33     & \mycolorbox{LightBlue}{-0.45} & 0.78       & -0.17      & \mycolorbox{LightBlue}{-0.28} & 0.07 & -           & -             \\\\
+                                      \hline
+\multicolumn{1}{r}{NAT}           & All                  & 100.00    & -0.07                         & 0.71       & -0.20      & 0.13                          & 0.24 & -           & -             \\
+                                      & PA=1              & 78.33     & \mycolorbox{ProcessBlue}{1.00}  & 0.75       & -0.18      & \mycolorbox{ProcessBlue}{1.18}  & 0.35 & -           & -             \\
+                                      & 60\% $\leq$ PA $<$ 80\%             & 21.67     & \mycolorbox{LightBlue}{-0.46} & 0.59       & -0.25      & \mycolorbox{LightBlue}{-0.21} & 0.14 & -           & -             \\
+                                      \\
+                                      \hline
+\multicolumn{1}{r}{OV}           & All                  & 100.00    & 0.10                          & 0.75       & -0.28      & 0.38                          & 0.33 & -0.17         & -0.16           \\
+                                      & PA=1              & 61.67     & \mycolorbox{ProcessBlue}{1.00}    & 0.76       & -0.21      & \mycolorbox{ProcessBlue}{1.21}  & 0.41 & -           & -             \\
+
+
+
+& 60\% $\leq$ PA $<$ 80\%  &  33.33 & -0.31 & 0.72 & -0.48 & 0.17  & 0.35 & -0.37 & -0.35 \\
+& 0  $\leq$  PA  $<$  40\% & 5.00 & \mycolorbox{LightBlue}{-0.32} & 0.66 & -0.25 & \mycolorbox{LightBlue}{-0.07} &  0.24 & - & - \\
+\hline                                      
+\end{tabular}
+}
+      \caption{Analysis of performance on the Topical chat dataset on criteria  Engaging \textbf{(ENG)}, Maintains context (MC), Naturalness (NAT) and Overall (OV). Overall, all the metrics that measure human-to-machine agreement and rank correlation seem quite low. At this point, it is quite difficult to comprehend what is causing this, until we visualize them as shown in Figures~\ref{app:fig:topicalchatengaging} --  Figures\ref{app:fig:topicalchatoverall}}
+      \label{app:tab:topicalchatoverall}
+  \end{table}
+
+
+
+ In order to investigate the poor $\overline{\text{H}}\overline{\text{M}}$, we perform the following analysis.
+
+\begin{enumerate}
+    \item \textbf{Is the $\overline{\text{H}}\overline{\text{M}}$ low because the model predictions are indeed quite different to humans?} Investigating the criteria  \underline{Engaging}, as shown in Table~\ref{app:tab:topicalchatoverall}, the $\overline{\text{H}}\overline{\text{M}}$ agreement and rank correlation are low (Krippendorff-$\alpha$ -0.02, $\rho$ 0.25, and $\tau$ 0.24). When we visualize this data, we find that over 96\% of the human labels have a median of 3, and only 3.3\% (2 out of 60) have a different median value ($\overline{\text{H}}=2$), as shown in Figure~\ref{app:fig:topicalchatengaging}. Obviously, there is a considerable class imbalance, that is \textit{likely} to lower Krippendorff-$\alpha$. In the case of rank correlation, over 96\% of $\overline{\text{H}}=3$, and of these roughly 30\% have been assigned a score of 3 $\overline{\text{M}}=3$, lowering rank correlation metrics. 
+    
+    Given this imbalance, there are 2 scenarios -- \textbf{(a)} human annotation is reliable and the LLM prompts need to be optimized to improve the performance \textbf{(b)} Human annotation guidelines need to be revised.  If we\textbf{ assume that the human annotation is reliable}, then the actionable step here is to ensure that the LLM prompt is optimized such that the items are incorrectly labelled as 2, are correct to 3. 
+
+
+We can see a similar pattern in criteria MC (see Figure~\ref{app:fig:topicalchatmaintainscontext}), NAT (see Figure~\ref{app:fig:topicalchatnatural}). For criteria OV, in  LJ labels are quite different to machine labels (see Figure~\ref{app:fig:topicalchatoverall}).
+\end{enumerate}
+
+
+
+
+  \begin{figure}[h!]
+      \centering
+      \includegraphics[width=0.6\linewidth]{misc/topical_chat_short-llama_3_70B-engaging_edited.png}
+      \caption{Topical chat criteria -- Engaging: Over 96\% of the samples are assigned a median score of 3 by humans fairly consistently, where around 90\% of the human label bin $\overline{H}=3$  have the same value as the median. Only 2 (3.3\% of 60) items are in  bin $\overline{H}=2$. There are no human labels  for ordinal value 1, as seen in bins 1, 2 and 3. This shows how unbalanced the human labels are.}
+      \label{app:fig:topicalchatengaging}
+  \end{figure}
+
+
+
+
+
+
+\begin{figure}[h!]
+      \centering
+      \includegraphics[width=0.6\linewidth]{misc/topical_chat_short-llama_3_70B-maintains_context_edited.png}
+      \caption{Topical chat criteria -- Maintains context. The human median is 3 for 100\% of the samples. Hence, rank correlation  is not applicable . While in majority of the case (80\% of the samples), human median seems to match the machine median, k-$\alpha$ agreement $\overline{\text{H}}\overline{\text{M}}$ is quite low at -0.07 as shown Table~\ref{app:tab:topicalchatoverall}, pointing to class imbalance as less than  $<$ 10\% samples are  assigned 2 as the median LJ rating. }
+      \label{app:fig:topicalchatmaintainscontext}
+  \end{figure}
+
+
+\begin{figure}[h!]
+      \centering
+      \includegraphics[width=0.6\linewidth]{misc/topical_chat_short-llama_3_70B-natural_edited.png}
+      \caption{Topical chat criteria -- Natural.   The human median is 3 for 100\% of the samples. While here approximately 60\% of the samples are also labelled 3 by LJ, the k-$\alpha$ agreement $\overline{\text{H}}\overline{\text{M}}$ is substantially low at -0.20 as shown Table~\ref{app:tab:topicalchatoverall}.}
+      \label{app:fig:topicalchatnatural}
+  \end{figure}
+
+  \begin{figure}[h!]
+      \centering
+      \includegraphics[width=1.0\linewidth]{misc/topical_chat_short-llama_3_70B-overall_edited.png}
+      \caption{Topical chat criteria -- Overall. Here the human labels for bin $\overline{\text{H}}$=4 vary, where only 40\% of the labels match the median of 4, hence humans are uncertain about this label assignment. Also note, this bin $\overline{\text{H}}$=4 applies to 8.3\%  (5/60) of the samples. For the rest of 91\% of the samples, human uncertainty is low, but LJ median labels $\overline{\text{M}}$ vary are quite different to  human median $\overline{\text{H}}=5$.}
+      \label{app:fig:topicalchatoverall}
+  \end{figure}
+
+
+  % \begin{figure}[h!]
+  %     \centering
+  %     \includegraphics[width=1.0\linewidth]{misc/meta_evaluation_recipes-llama_3_70B-fluency.png}
+  %     \caption{Recipes -- Fluency.}
+  %     \label{fig:recipiesfluency}
+  % \end{figure}

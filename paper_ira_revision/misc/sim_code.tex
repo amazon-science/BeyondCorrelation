@@ -1,0 +1,171 @@
+\subsubsection{Random Simulation Code - Binary classification (Nominal data)}
+
+In this code, we create a simulated synthetic dataset, where we mimic the case of 2 human annotators labelling a binary classification problem. We also create a random labeller, where the random labeller assigns random labels.
+\begin{lstlisting}
+import random
+
+import numpy as np
+import random
+import pandas as pd
+
+
+
+def synthetic_random_nominal_dataset():
+    """
+    Simulates a random binary dataset with 2 human labellers.
+    The 2 humans can either (a) both pick 0 (b)both pick 1 (c) one picks 0 and the other picks 1 or vice versa
+    :return:
+    """
+    dataset_size = 200
+    humans_2_one_pick_0_other_picks_1 = [random.sample([0, 1], 2) for _ in range(dataset_size // 2)]
+    humans_2_both_pick_1 = [[1, 1] for _ in range(dataset_size // 4)]
+    humans_2_both_pick_0 = [[0, 0] for _ in range(dataset_size // 4)]
+
+    human_2_annotators_binary_simulated = humans_2_one_pick_0_other_picks_1 + humans_2_both_pick_1 + humans_2_both_pick_0
+                                         
+    random_labeller_choice = [np.random.choice([1, 0]) for _ in range(dataset_size)]
+    
+    # Final df
+    df = pd.DataFrame(data={"human_labels": human_2_annotators_binary_simulated,
+                            "random_labeller": random_labeller_choice
+                            })
+
+    return df
+\end{lstlisting}
+
+% \begin{lstlisting}
+
+% import random
+
+% import numpy as np
+% import random
+% import pandas as pd
+
+
+
+
+% def compute_simulation_sampled_by_confidence(df, n_sample=100, step=5, n_iter=10):
+%     df = df.copy()
+%     df_sub_1 = df.query("human_labels_num_unique == 1").copy()
+%     df_sub_2 = df.query("human_labels_num_unique != 1").copy()
+
+%     results = []
+
+%     for ratio in range(0, 100 + step, step):
+%         for k in range(n_iter):
+%             r = {}
+%             df_current = pd.concat(
+%                 [
+%                     df_sub_1.sample(int(ratio * n_sample // 100)),
+%                     df_sub_2.sample(n_sample - int(ratio * n_sample // 100)),
+%                 ],
+%                 axis=0,
+%             )
+%             r["percentage_agreement_h2h"] = df_current["human_labels"].apply(lambda x: x[0] ==x[1]).mean()
+%             r["percentage_agreement_h_maj_2_r"] = df_current.apply(lambda x: x["human_labels_majority"] ==x["random_labeller"], axis=1).mean()
+%             r["randolph_h_maj_2_r"]= compute_fleiss_kappa_2_column(df_current,"human_labels_majority", "random_labeller", method="randolph")
+%             r["randolph_h2h"]= compute_fleiss_kappa(df_current,"human_labels", method="randolph")
+
+%             r["krippendorff_h_maj_2_r"]= compute_krippendorff_2_column(df_current,"human_labels_majority", "random_labeller", level="nominal")
+%             r["krippendorff_h2h"]= compute_krippendorff(df_current,"human_labels",  level="nominal")
+
+%             r["perfect_ratio"] = ratio
+%             results.append(r)
+
+%     df_raw = pd.DataFrame(results)
+%     df = pd.DataFrame(results).groupby("perfect_ratio").agg(["mean", "std"])
+%     return df_raw, df
+
+% df = synthetic_random_nominal_dataset().pipe(add_num_unique, "human_labels")\
+%         .pipe(add_majority, "human_labels")
+        
+% \end{lstlisting}
+
+
+\subsubsection{Random Simulation Code - 3 way classification (Ordinal data)}
+
+In this code, we create a simulated synthetic dataset, where we mimic the case of 2 human annotators
+labelling a 3 way classification problem to assign labels [1,2 or 3]. We also create a random labeller, where the random labeller
+assigns random labels.
+
+\begin{lstlisting}
+import numpy as np
+import random
+import pandas as pd
+
+def synthetic_random_ordinal_dataset():
+    """
+    Simulates a random 3 way classification 1-2-3, with 2 human labellers.
+    The 2 humans can either (a) both pick 1 (b)both pick 2. and so on (c) disagree
+    :return:
+    """
+    dataset_size = 600
+    humans_disagree = [random.sample([1, 2, 3], 2) for _ in range(dataset_size // 2)]
+    humans_agree_1 = [[1, 1] for _ in range(dataset_size // 6)]
+    humans_agree_2 = [[2, 2] for _ in range(dataset_size // 6)]
+    humans_agree_3 = [[3, 3] for _ in range(dataset_size // 6)]
+
+    human_2_annotators_ordinal_simulated = humans_disagree + humans_agree_1 + humans_agree_2 + humans_agree_3
+
+    random_labeller_choice = [np.random.choice([1, 2, 3]) for _ in range(dataset_size)]
+
+    df = pd.DataFrame(data={"human_labels": human_2_annotators_ordinal_simulated,
+                            "random_labeller": random_labeller_choice
+                            })
+
+    return df
+\end{lstlisting}
+
+% \begin{lstlisting}
+
+
+% import scipy
+% def compute_simulation_sampled_by_confidence(df, n_sample=100, step=5, n_iter=10):
+%     df = df.copy()
+%     df_sub_1 = df.query("human_labels_num_unique == 1").copy()
+%     df_sub_2 = df.query("human_labels_num_unique != 1").copy()
+
+%     results = []
+
+%     for ratio in range(0, 100 + step, step):
+%         for k in range(n_iter):
+%             r = {}
+%             df_current = pd.concat(
+%                 [
+%                     df_sub_1.sample(int(ratio * n_sample // 100)),
+%                     df_sub_2.sample(n_sample - int(ratio * n_sample // 100)),
+%                 ],
+%                 axis=0,
+%             )
+%             r["percentage_agreement_h2h"] = df_current["human_labels"].apply(lambda x: x[0] ==x[1]).mean()
+%             r["percentage_agreement_h_med_2_r"] = df_current.apply(lambda x: x["human_labels_median"] ==x["random_labeller"], axis=1).mean()
+            
+%             r["krippendorff_h_med_2_r"]= compute_krippendorff_2_column(df_current,"human_labels_median", "random_labeller", level="ordinal")
+%             r["krippendorff_h2h"]= compute_krippendorff(df_current,"human_labels",  level="ordinal")
+
+%             r["perfect_ratio"] = ratio
+
+%             s = scipy.stats.kendalltau(df_current ["human_labels_median"], df_current[ "random_labeller"]).statistic
+%             r ["kendallTau_h_med_2_r"] = s
+
+%             s = scipy.stats.kendalltau(df_current ["human_labels_0"], df_current[ "human_labels_1"]).statistic
+%             r ["kendallTau_h2h"] = s
+
+
+%             s = scipy.stats.spearmanr(df_current ["human_labels_median"], df_current[ "random_labeller"]).statistic
+%             r ["spearmanr_h_med_2_r"] = s
+
+%             s = scipy.stats.spearmanr(df_current ["human_labels_0"], df_current[ "human_labels_1"]).statistic
+%             r ["spearmanr_h2h"] = s
+%             results.append(r)
+
+%     df_raw = pd.DataFrame(results)
+%     df = pd.DataFrame(results).groupby("perfect_ratio").agg(["mean", "std"])
+%     return df_raw, df
+
+% df = synthetic_random_ordinal_dataset().pipe(add_num_unique, "human_labels")\
+%         .pipe(add_majority, "human_labels")\
+% .pipe(add_median, "human_labels")
+
+
+% \end{lstlisting}

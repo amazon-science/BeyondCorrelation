@@ -1,0 +1,94 @@
+Here are some examples from SNLI datasets, where humans have perfect agreement (5/5 votes for the majority label), but LLM (LLama3.1 8B) predicts a different label  as shown in Table~\ref{app:tab:snlihumanperfectagreements}. In Table~\ref{app:tab:snlidisgreements}, we show examples of where humans disagree on the labels, and where the majority label differs between human and machine.
+
+
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}p{\columnwidth}@{}}
+
+\toprule
+\textbf{Premise:} Two women are embracing while holding to go packages. \\
+\textbf{Hypothesis:} The men are fighting outside a deli. \\
+\textbf{Human Labels:} contradiction; contradiction; contradiction; contradiction; contradiction \\
+\textbf{Machine Labels:} neutral; neutral; neutral; neutral; neutral \\
+\midrule
+\textbf{Premise:} Two young children in blue jerseys, one with the number 9 and one with the number 2 are standing on wooden steps in a bathroom and washing their hands in a sink. \\
+\textbf{Hypothesis:} Two kids in jackets walk to school. \\
+\textbf{Human Labels:} contradiction; contradiction; contradiction; contradiction; contradiction \\
+\textbf{Machine Labels:} neutral; neutral; neutral; neutral; neutral \\
+\midrule
+\textbf{Premise:} A brown a dog and a black dog in the edge of the ocean with a wave under them boats are on the water in the background. \\
+\textbf{Hypothesis:} The dogs are swimming among the boats. \\
+\textbf{Human Labels:} entailment; entailment; entailment; entailment; entailment \\
+\textbf{Machine Labels:} neutral; neutral; neutral; neutral; neutral \\
+\midrule
+\textbf{Premise:} A group of people prepare hot air balloons for takeoff. \\
+\textbf{Hypothesis:} There are hot air balloons on the ground and air. \\
+\textbf{Human Labels:} neutral; neutral; neutral; neutral; neutral \\
+\textbf{Machine Labels:} entailment; entailment; entailment; entailment; entailment \\
+\midrule
+\textbf{Premise:} A young child is jumping into the arms of a woman wearing a black swimming suit while in a pool. \\
+\textbf{Hypothesis:} Mother catching her son in a pool. \\
+\textbf{Human Labels:} neutral; neutral; neutral; neutral; neutral \\
+\textbf{Machine Labels:} entailment; entailment; entailment; entailment; entailment \\
+\midrule
+\textbf{Premise:} Three women in dress suits walk by a building. \\
+\textbf{Hypothesis:} Three women are traveling by foot. \\
+\textbf{Human Labels:} entailment; entailment; entailment; entailment; entailment \\
+\textbf{Machine Labels:} neutral; neutral; neutral; neutral; neutral \\
+\bottomrule
+
+
+\end{tabular}
+\caption{Examples in SNLI dataset where humans have perfect agreement, but the model produces a different answer.}
+\label{app:tab:snlihumanperfectagreements}
+\end{table}
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}p{\columnwidth}@{}}
+
+\toprule
+\textbf{Premise:} Families waiting in line at an amusement park for their turn to ride. \\
+\textbf{Hypothesis:} People are waiting in line at a restaurant. \\
+\textbf{Human Labels:} entailment; contradiction; entailment; contradiction; contradiction \\
+\textbf{Machine Labels:} neutral; neutral; neutral; neutral; neutral \\
+\midrule
+\textbf{Premise:} A woman is writing something on a post-it note which is hanging on a bulletin board with a lot of other post-it notes. \\
+\textbf{Hypothesis:} The woman is talking on the phone. \\
+\textbf{Human Labels:} contradiction; contradiction; contradiction; entailment; contradiction \\
+\textbf{Machine Labels:} neutral; neutral; neutral; neutral; neutral \\
+\midrule
+\textbf{Premise:} A young dark-haired woman crouches on the banks of a river while washing dishes. \\
+\textbf{Hypothesis:} A woman washes dishes in the river while camping. \\
+\textbf{Human Labels:} neutral; contradiction; neutral; neutral; neutral \\
+\textbf{Machine Labels:} entailment; entailment; entailment; entailment; entailment \\
+\midrule
+\textbf{Premise:} A youth is kicking a soccer ball in an empty brick area. \\
+\textbf{Hypothesis:} A funny human kicking. \\
+\textbf{Human Labels:} neutral; neutral; neutral; contradiction; neutral \\
+\textbf{Machine Labels:} entailment; entailment; entailment; entailment; entailment \\
+\midrule
+\textbf{Premise:} A golfer has just finished swinging his club. \\
+\textbf{Hypothesis:} a human outside \\
+\textbf{Human Labels:} entailment; entailment; entailment; entailment; contradiction \\
+\textbf{Machine Labels:} neutral; neutral; neutral; neutral; neutral \\
+\midrule
+\textbf{Premise:} A woman in black, seen from behind, sits next to a body of water. \\
+\textbf{Hypothesis:} A woman sits outside. \\
+\textbf{Human Labels:} entailment; contradiction; entailment; entailment; entailment \\
+\textbf{Machine Labels:} neutral; neutral; neutral; neutral; neutral \\
+\bottomrule
+
+
+\end{tabular}
+\caption{Examples of humans annotations in SNLI datasets where humans disagree, and the majority machine  label is a different answer.}
+\label{app:tab:snlidisgreements}
+\end{table}
+
+
+
+
+
+
+
