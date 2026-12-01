@@ -1,20 +1,23 @@
-Only in /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision: custom.bib
-Only in /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision: iclr2024_conference.bib
+Only in paper_ira_revision: custom.bib
+Only in paper_ira_revision: iclr2024_conference.bib
 Only in /tmp/arxiv_2410_03775v3_orig/src: main.bbl
-diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/main.tex /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/main.tex
+diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/main.tex paper_ira_revision/main.tex
 --- /tmp/arxiv_2410_03775v3_orig/src/main.tex	2025-01-26 23:01:05
-+++ /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/main.tex	2026-12-01 11:24:16
++++ paper_ira_revision/main.tex	2026-12-01 11:36:36
 @@ -58,7 +58,7 @@
  \newcommand{\todo}[1]{\textcolor{red}{TODO: #1}}
  \newcommand{\jk}[1]{{\color{orange}#1}}
  
 -\title{Beyond Correlation: The Impact of Human Uncertainty in Measuring the Effectiveness of Automatic Evaluation and LLM-as-a-Judge}
-+\title{Beyond Inter-Rater Agreement: The Impact of Human Uncertainty in Measuring the Effectiveness of Automatic Evaluation and LLM-as-a-Judge\thanks{Proposed CC BY 4.0 terminology revision of Elangovan et al. (ICLR 2025, \texttt{arXiv:2410.03775v3}, originally titled \textit{``Beyond Correlation: The Impact of Human Uncertainty in Measuring the Effectiveness of Automatic Evaluation and LLM-as-a-Judge''}), prepared as community feedback in \texttt{amazon-science/BeyondCorrelation\#3} (\url{https://github.com/amazon-science/BeyondCorrelation/issues/3}). All original empirical numbers, tables, equations, and figures are preserved unchanged.}}
++\title{Beyond Inter-Rater Agreement: The Impact of Human Uncertainty in Measuring the Effectiveness of Automatic Evaluation and LLM-as-a-Judge\thanks{Proposed community terminology adaptation of Elangovan et al.\ (ICLR 2025, \url{https://arxiv.org/abs/2410.03775v3}, originally titled \textit{``Beyond Correlation: The Impact of Human Uncertainty in Measuring the Effectiveness of Automatic Evaluation and LLM-as-a-Judge''}), shared under CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/}) as feedback in \texttt{amazon-science/BeyondCorrelation\#3} (\url{https://github.com/amazon-science/BeyondCorrelation/issues/3}). This adaptation is not endorsed by the original authors or ICLR. All original empirical numbers, tables, equations, and figures are preserved unchanged.}}
  
  % Authors must not appear in the submitted version. They should be hidden
  % as long as the \iclrfinalcopy macro remains commented out below.
-@@ -95,13 +95,13 @@
+@@ -93,15 +93,16 @@
+ 
+ 
  \maketitle
++\lhead{Proposed CC BY 4.0 terminology revision of Elangovan et al.\ (ICLR 2025, arXiv:2410.03775v3)}
  
  \begin{abstract}
 -The effectiveness of automatic evaluation of generative models is typically measured by comparing the labels  generated via automation  with  labels by humans using correlation metrics. 
@@ -32,7 +35,7 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
  We have open-sourced our analysis and visualization tools at \url{https://github.com/amazon-science/BeyondCorrelation}.
  \end{abstract}
  
-@@ -113,12 +113,12 @@
+@@ -113,12 +114,12 @@
  \section{Introduction}
  \vspace{-5pt}
  Despite the increasing importance of automatic evaluation for generative large language models (LLMs), measuring and interpreting the effectiveness of these methods remains a challenge. Automatic evaluation  methods include $N$-gram-based methods  such as Rouge~\citep{lin-2004-rouge} and BERTScore~\citep{Zhang2020BERTScore}, task-specific model-based methods such as AlignScore~\citep{zha-etal-2023-alignscore} and Prometheus \citep{kim2024prometheus}, and LLM-as-a-Judge-based methods (LJ) where a general purpose LLM, using prompts, is instructed to perform evaluation.
@@ -47,7 +50,7 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
  
      \item \textcolor{blue!80!black}{\textbf{RQ2:}} How can we measure human-machine agreement that accounts for human uncertainty as a result of variation in human perception? (\textit{See  Binned Jensen-Shannon divergence in} \textbf{Sec.~\ref{sec:rq1}} )
  
-@@ -129,18 +129,20 @@
+@@ -129,18 +130,20 @@
  \end{itemize}
  
  \vspace{-5pt}
@@ -61,7 +64,7 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
 +Inter-rater agreement (IRA) measures have traditionally been used to assess the reliability of human-generated labels, where there is no ground truth available, to quantify human-to-human (HH) agreement. There are 2 broad categories of IRA measures, \textbf{(a)}  non-chance-adjusted indices and \textbf{(b)} chance-adjusted metrics \citep{doi:10.1080/23808985.2013.11679142}. Chance-adjusted measures take into account a scenario where raters can choose the same label by chance even when they do not know the correct answer. Chance-adjusted measures, such as Krippendorff's-$\alpha$ are generally more popular IRA measures than non-chance-adjusted metrics such as percentage agreement. The key  difference between various chance-adjusted IRA measures is how chance agreement is computed \citep{meyer-etal-2014-dkpro, doi:10.1080/23808985.2013.11679142}. For instance, Randolph's-$\kappa$ \citep{randolph2005free} assumes that all labels are equally likely and assigns a   probability of $\sfrac{1}{k}$ for chance agreement, where $k$ is the number of possible label choices. On the other hand, Fleiss's $\kappa$ \citep{1972-05083-001-fleiss} and Krippendorff's $\alpha$ calculate chance agreement empirically, based on the actual human labels of the study. These measurements can be useful in cases where certain labels (e.g., 3 on a Likert scale of 1-5) are more likely to be chosen when humans are uncertain. A high proportion of such labels, even if consistent, may indicate unreliability in the labeling process, particularly when the minority labels show lower agreement. Therefore, chance-adjusted IRA measures rely on key assumptions about the types of errors humans are likely to make.
  Furthermore,  Krippendorff's-$\alpha$, specifies that  the agreement coefficient is an indicator of reliability if and only if \textbf{ (1)}~the raters \uline{duplicate the process of rating}, i.e., when two independent raters use  \uline{the same guidelines or instructions}  and use the same units, \textbf{(2)}~\uline{raters must be treated as interchangeable}, and \textbf{(3)}~correct answers are not known \citep{krippendorff2004reliability}. Human labels and machine labels are clearly not interchangeable even with current state-of-the-art LLMs to generate machine labels, as humans provide the ground truth labels.
  
-+It is important to distinguish \textbf{inter-rater agreement (IRA)} metrics from \textbf{statistical correlation} metrics, as the two families measure fundamentally different properties. IRA metrics---percentage agreement, Cohen's $\kappa$, Fleiss's $\kappa$, Randolph's $\kappa$, and Krippendorff's $\alpha$---measure rater consistency on nominal or ordinal categories; the $\kappa$ and $\alpha$ indices additionally adjust for chance agreement (with multi-rater indices such as Fleiss's $\kappa$, Randolph's $\kappa$, and Krippendorff's $\alpha$ treating raters as interchangeable), and they penalize label mismatches directly (or by distance in weighted $\kappa$ and ordinal $\alpha$). By contrast, statistical correlation metrics measure association between pairs of numeric or ordered variables without assuming rater exchangeability or penalizing shared scale shifts: \textbf{Pearson's $r$} measures linear correlation and is invariant under positive affine transformations ($r(aS+b, H) = r(S, H)$ for $a > 0$), \textbf{Spearman's $\rho$} measures monotonic rank correlation (invariant under strictly increasing transformations), and \textbf{Kendall's $\tau$} measures pairwise rank concordance. In our empirical analysis, all real-data human-to-human (HH) baselines (Tables~\ref{tab:nliresults}--\ref{tab:preferencedataperformnce}, \ref{App:tab:summevalfull}, \ref{App:tab:mtbenchfull}, \ref{App:tab:resulscatdataset}, and~\ref{app:tab:topicalchatoverall}) use IRA metrics, whereas the ordinal evaluations (Tables~\ref{tab:OrdinalSummEval}, \ref{App:tab:summevalfull}, and~\ref{app:tab:topicalchatoverall}) additionally report the rank correlations Spearman's $\rho$ and Kendall's $\tau$ for human-to-machine comparisons (alongside the 2-rater synthetic simulation in Fig.~\ref{fig:random_labbeller}); Pearson's $r$ is not evaluated.
++It is important to distinguish \textbf{inter-rater agreement (IRA)} metrics from \textbf{statistical correlation} metrics, as the two families measure fundamentally different properties. IRA metrics---percentage agreement, Cohen's $\kappa$, Fleiss's $\kappa$, Randolph's $\kappa$, and Krippendorff's $\alpha$---measure rater consistency on nominal or ordinal categories; the $\kappa$ and $\alpha$ indices additionally adjust for chance agreement (with multi-rater indices such as Fleiss's $\kappa$, Randolph's $\kappa$, and Krippendorff's $\alpha$ treating raters as interchangeable), and they penalize label mismatches directly (or by distance in weighted $\kappa$ and ordinal $\alpha$). By contrast, statistical correlation metrics measure association between pairs of numeric or ordered variables without assuming rater exchangeability or penalizing additive calibration bias or multiplicative scale shifts: \textbf{Pearson's $r$} measures linear correlation and is invariant under positive affine transformations ($r(aS+b, H) = r(S, H)$ for $a > 0$), \textbf{Spearman's $\rho$} measures monotonic rank correlation (invariant under strictly increasing transformations), and \textbf{Kendall's $\tau$} measures pairwise rank concordance. In our empirical analysis, all real-data human-to-human (HH) baselines (Tables~\ref{tab:nliresults}--\ref{tab:preferencedataperformnce}, \ref{App:tab:summevalfull}, \ref{App:tab:mtbenchfull}, \ref{App:tab:resulscatdataset}, and~\ref{app:tab:topicalchatoverall}) use IRA metrics, whereas the ordinal evaluations (Tables~\ref{tab:OrdinalSummEval}, \ref{app:tab:toydatasetresults}, \ref{App:tab:summevalfull}, and~\ref{app:tab:topicalchatoverall}; Appendix~Fig.~\ref{app:fig:SummEvalNoiseImpact}) additionally report the rank correlations Spearman's $\rho$ and Kendall's $\tau$ for human-to-machine comparisons (alongside the 2-rater synthetic simulation in Fig.~\ref{fig:random_labbeller}); Pearson's $r$ is not evaluated.
 +
  \vspace{-5pt}
 -\subsection{Differences between correlation measures and raw accuracy}
@@ -73,7 +76,7 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
  
  
  
-@@ -179,9 +181,9 @@
+@@ -179,9 +182,9 @@
  multi-turn conversations. From this dataset, we only use samples that have at least 3 human ratings.
  \textbf{5.} We also include \textbf{JudgeBench}~\citep{Bavaresco2024JUDGE_BENCH} in Appendix~\ref{app:sec:casestudy}.\\
  %
@@ -85,7 +88,7 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
  
  %\textbf{Conventions used}: $\overline{H}$ indicates Human median, $\overline{M}$ -- machine median,
  %H' -- any one human, $\text{H}^w$ human majority and $\text{M}^w$ machine majority.
-@@ -190,17 +192,17 @@
+@@ -190,17 +193,17 @@
  % \section{Results and analysis}\label{sec:resultsdiscussion}
  
  \vspace{-5pt}
@@ -109,7 +112,7 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
  
  \input{misc/tab_main_nli}
  \input{misc/fig_main_nli}
-@@ -216,7 +218,7 @@
+@@ -216,7 +219,7 @@
  Evaluating the quality of a free-form model generated output, such as a summary, largely depends on human perception. As a result, the human ratings can vary depending on a wide range of factors including  what one likes to their emotional state \citep{elangovan-etal-2024-considers}. 
  Perception-based ordinal-value evaluation schemes, such as Likert scores, pose 2 main challenges. \textbf{(1) }It is an attitude-based scale, and since human attitudes vary, metrics like Krippendorff's $\alpha$, which penalize variation, can produce scores lower than the minimum acceptable value \citep{amidei-etal-2019-agreement}. \textbf{(2)} Rank correlation measures such as  Kendall-$\tau$ or Spearman's-$\rho$ are not entirely appropriate given the large number of ties when comparing median scores, as previously discussed in Sec.~\ref{sec:typeofdatacollected} and in the works by \cite{deutsch2023tiesmattermetaevaluatingmodern}. Furthermore, whether to treat Likert-data as ordinal or interval data dictates the aggregation method -- median or mean, is also debated \citep{articlelikert}. The argument against using Likert-data as interval data is that  the points on the scale may not be equidistant, e.g., the distance between pair $\langle$neutral, agree$\rangle$  may not be the same as the distance between $\langle$agree, strongly agree$\rangle$. We report  Spearman's-$\rho$ for both to illustrate the difference in Table~\ref{tab:OrdinalSummEval}. While in most cases the two sets of scores look largely the same, there are instances where the numbers are vastly different. For instance, Table~\ref{tab:OrdinalSummEval} \mycolorbox{Lavender}{Spearman's-$\rho$ median vs. mean},  median comparison yields a correlation  of 0.49 (low correlation), while comparing the mean results in 0.60 (indicating moderate correlation) \citep{Mukaka2012-ut}, provoking the question which number is more representative of the underlying data? Regardless of whether we choose to use Krippendorff-$\alpha$ or a rank correlation metric, one aspect that  both assume is that there is a single rating (e.g., median value) that appropriately represents the underlying choice a human rater makes. This assumption may not be correct, especially when the task is inherently subjective,  especially when the number of judgments collected per item  is relatively low, e.g., 3 ratings per item. This shows a clear gap in existing metrics to compare human and machine performance, where intra-human ratings naturally vary as a a result of subjectivity inherent to the task.
  
@@ -118,7 +121,7 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
  
  Formally (source code  in Appendix~\ref{app:sec:codeforjsd}), let $H_i$ and $M_i$ represent the set of human and  machine ratings respectively assigned to the item $x_i$, and  $n$ be the total number of  the items and $R$ be the set of possible ratings (e.g., $1$ to $5$ for ordinal ratings,  or \{$A$, $B$, $Tie$\} for nominal model preferences). To  compute the distance between human and machine predictions, we can define the probability mass function (PMF) for a given rating $c$ as follows:
  \vspace{-2pt}
-@@ -235,8 +237,8 @@
+@@ -235,8 +238,8 @@
  where $KL(P^h_r||Q_r) =\sum_{c \in R}P^h_r(c) \log_2 (\frac{P^h_r(c)}{Q_r(c)})$ is the Kullback-Leibler divergence~\citep{kullback1951information} and $Q_r(c) = \left( P^h_r(c)+P^m_r(c) \right) / 2$ for $\forall c \in R$ is the average between human and machine PMFs, based on the definition of Jensen-Shannon distance ($JS$). Since JSD is a distance-based measure, lower scores are better because they indicate that   the human and machine judgments are similar. We also illustrate the benefits of binned-JSD using a toy example in Appendix~\ref{App:sec:toyexamplebinnedjsd}.
  
  
@@ -129,7 +132,7 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
  
  
  
-@@ -257,10 +259,10 @@
+@@ -257,10 +260,10 @@
  \caption{\textbf{Ordinal HM perception comparison chart:}  Visualization of human perception vs.\  machine labels binned by human  median rating (LJ Mistral on Coherence): Dial at the top shows the percentage of samples that fall into the bin.  Middle scores (median 2-4) have higher human uncertainty, where only 60\%  (less than 2 out of 3) of the human labels follow the median. The extremes scores (1, 5) have less   uncertainty. While Mistral seems to mimic human perception  when the human median is 3, it is also biased towards the rating 3 when the human ratings are between 2-4.}\label{fig:summevalcohjs}\vspace{-1ex}
  \end{figure}
  
@@ -142,16 +145,16 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
  
  
  % In \mycolorbox{BurntOrange}{Table~\ref{tab:OrdinalSummEval}},  Krippendorff’s-$\alpha$ of 0.25 for $\text{H}^w\text{M}^w$ correlation indicates the results are unreliable should be rejected
-@@ -296,7 +298,7 @@
+@@ -296,7 +299,7 @@
  Evaluation procedures have predominantly circumvented dealing with human uncertainty, except for recent limited works \citep{chen-etal-2020-uncertain,10.1162/tacl_a_00584,chen2024seeingbigsmallllms}, and have thus relied on the simplified assumption that a single gold label is sufficient. A single gold label is only sufficient when there is little or no ambiguity, while being able to quantify human uncertainty is crucial in measuring the effectiveness of automatic evaluation.  The ubiquitous nature of uncertainty   is studied  in human psychology ~\citep{kahneman_noise_2021} and is also illustrated in a  widely used MNLI dataset, which was carefully curated with  5 human labels per item. Over 40\% of the samples have some degree of uncertainty, as shown in Table~\ref{tab:nliresults}. In addition, given the challenges in human evaluation, including obtaining consistent labels \citep{elangovan-etal-2024-considers},  recent datasets have started to rely on collecting one human label per item  \citep{bai2022training, ganguli2022red, stiennon2020learning}. 
  This further demonstrates the urgent need to acknowledge that quantifying human uncertainty is essential to measure the effectiveness of automated evaluation. 
  
 -The machine learning community cannot afford to dismiss uncertainty as simply \textit{``poor quality labels from humans''}, key systematic errors and performance gaps in models become apparent under \mycolorbox{ProcessBlue}{high human certainty} as shown in Sec.~\ref{sec:rq1}. As a corollary, under high uncertainty even a random labeler can appear to have similar or better correlation with humans, as shown in Fig.~\ref{fig:random_labbeller}. More importantly,  for safety critical applications such as medicine, when  humans labels are highly robust and certain, but the corresponding machine assigned labels differ, it can point  to serious deficiencies in the automated system.  Furthermore, the implications of uncertainty include \mycolorbox{BurntOrange}{changes to  ranking of the automatic evaluator as well as the corresponding absolute correlation scores} as shown in Table~\ref{tab:OrdinalSummEval} and Table~\ref{tab:preferencedataperformnce} depending on the reference human label.  We acknowledge that collecting high quality labels from humans is expensive, and that in some cases  gathering just one label per item might be adequate, such as when attempting to understand if one LLM is better than the other, \uline{provided the humans end up overwhelmingly preferring the output of one LLM over the other}. In the case where the performance of two LLMs are close to one another,  uncertainty in human judgments may be a signal that says the model outputs are quite similar.  Thus,  in some cases uncertainty can be a potential  indicator of lower quality of labels requiring improvements to the underlying label collection process \citep{elangovan-etal-2024-considers}, in other cases uncertainty might be inevitable and therefore a valuable signal. Under uncertainty, comparison of automatic evaluation to human evaluation is challenging, and traditional correlation measures also fail to adequately account for this. The proposed binned JSD for perception is an effort in that direction so that metrics do not penalize human uncertainty, whilst comparing machine perception or attitudes with humans. 
-+The machine learning community cannot afford to dismiss uncertainty as simply \textit{``poor quality labels from humans''}, key systematic errors and performance gaps in models become apparent under \mycolorbox{ProcessBlue}{high human certainty} as shown in Sec.~\ref{sec:rq1}. As a corollary, under high uncertainty even a random labeler can appear to have similar or higher agreement with humans, as shown in Fig.~\ref{fig:random_labbeller}. More importantly,  for safety critical applications such as medicine, when  humans labels are highly robust and certain, but the corresponding machine assigned labels differ, it can point  to serious deficiencies in the automated system.  Furthermore, the implications of uncertainty include \mycolorbox{BurntOrange}{changes to  ranking of the automatic evaluator as well as the corresponding absolute agreement and rank correlation scores} as shown in Table~\ref{tab:OrdinalSummEval} and Table~\ref{tab:preferencedataperformnce} depending on the reference human label.  We acknowledge that collecting high quality labels from humans is expensive, and that in some cases  gathering just one label per item might be adequate, such as when attempting to understand if one LLM is better than the other, \uline{provided the humans end up overwhelmingly preferring the output of one LLM over the other}. In the case where the performance of two LLMs are close to one another,  uncertainty in human judgments may be a signal that says the model outputs are quite similar.  Thus,  in some cases uncertainty can be a potential  indicator of lower quality of labels requiring improvements to the underlying label collection process \citep{elangovan-etal-2024-considers}, in other cases uncertainty might be inevitable and therefore a valuable signal. Under uncertainty, comparison of automatic evaluation to human evaluation is challenging, and traditional IRA and rank correlation measures also fail to adequately account for this. The proposed binned JSD for perception is an effort in that direction so that metrics do not penalize human uncertainty, whilst comparing machine perception or attitudes with humans. 
++The machine learning community cannot afford to dismiss uncertainty as simply \textit{``poor quality labels from humans''}, key systematic errors and performance gaps in models become apparent under \mycolorbox{ProcessBlue}{high human certainty} as shown in Sec.~\ref{sec:rq1}. As a corollary, under high uncertainty even a random labeler can appear to have similar or higher agreement or rank correlation with humans, as shown in Fig.~\ref{fig:random_labbeller}. More importantly,  for safety critical applications such as medicine, when  humans labels are highly robust and certain, but the corresponding machine assigned labels differ, it can point  to serious deficiencies in the automated system.  Furthermore, the implications of uncertainty include \mycolorbox{BurntOrange}{changes to  ranking of the automatic evaluator as well as the corresponding absolute agreement and rank correlation scores} as shown in Table~\ref{tab:OrdinalSummEval} and Table~\ref{tab:preferencedataperformnce} depending on the reference human label.  We acknowledge that collecting high quality labels from humans is expensive, and that in some cases  gathering just one label per item might be adequate, such as when attempting to understand if one LLM is better than the other, \uline{provided the humans end up overwhelmingly preferring the output of one LLM over the other}. In the case where the performance of two LLMs are close to one another,  uncertainty in human judgments may be a signal that says the model outputs are quite similar.  Thus,  in some cases uncertainty can be a potential  indicator of lower quality of labels requiring improvements to the underlying label collection process \citep{elangovan-etal-2024-considers}, in other cases uncertainty might be inevitable and therefore a valuable signal. Under uncertainty, comparison of automatic evaluation to human evaluation is challenging, and traditional IRA and rank correlation measures also fail to adequately account for this. The proposed binned JSD for perception is an effort in that direction so that metrics do not penalize human uncertainty, whilst comparing machine perception or attitudes with humans. 
  
  \vspace{-5pt}
  \subsection{Challenges in metrics and interpretability}\label{sec:dis:challengesinmetric}
-@@ -320,9 +322,32 @@
+@@ -320,9 +323,33 @@
  To conclude, comprehensive analysis of performance involves investigation beyond a single aggregate number, also demonstrated in an additional case study in Appendix~\ref{app:sec:casestudy}. To that effect, in the case of comparing automatic evaluation with human evaluation, we recommend the following steps:\\
  \textbf{1. Stratification by uncertainty levels:} As discussed in Sec.~\ref{sec:rq1}, uncertainty in human labels can obfuscate performance gaps between machines and human evaluators. Hence, we strongly recommend stratifying results by uncertainty proportions.  \\
  \textbf{2. Multi-metric reporting:} If there was no uncertainty, measures such as F1 would have worked. However, as a result of uncertainty, no single metric can capture  important insights about every type of  data as demonstrated in Sections~\ref{sec:rq1},~\ref{sec:rq2}~and~\ref{sec:rq3}. Thus, we recommend reporting on multiple metrics belonging to different families, such as chance and non-chance-adjusted measures, so each metric  in its own way can assist in bringing the less obvious but critical aspects about the underlying data to the forefront.\\ %Non-chance-adjusted percentage agreement, while less popular, provides an easy to interpret  IRA measure but can result in inflated scores. For instance, in binary classification, when you have 3 ratings per item, at least 2/3 majority will result in a minimum agreement of 60\% while chance-adjusted metrics will result in lower IRA accounting for  human uncertainty.  
@@ -163,29 +166,30 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
 +\vspace{-5pt}
  
 +\paragraph{Related work on judge-vs.-human validation metrics.}
-+While chance-adjusted IRA coefficients such as Krippendorff's $\alpha$, Fleiss's $\kappa$, and Randolph's $\kappa$ are standard for measuring human-to-human annotation reliability, NLG meta-evaluation and LLM-as-a-Judge benchmarks predominantly validate automatic metrics and direct-score judges against humans using \emph{statistical correlation} coefficients---specifically Pearson's $r$, Spearman's $\rho$, and Kendall's $\tau$ \citep{Zhang2020BERTScore,10.1162/tacl_a_00373,deutsch-etal-2022-examining,chiang-lee-2023-closer,liu-etal-2023-g,kim2024prometheus,kim2024prometheus2}, alongside ongoing work on tie calibration and resampling \citep{10.1162/tacl_a_00417,deutsch2023tiesmattermetaevaluatingmodern}. In pairwise-preference benchmarks, judges are typically evaluated via agreement accuracy against human majority or system-level ranking correlations (such as Spearman's $\rho$) against human preference leaderboards \citep{zheng2023judging,chiang2024chatbot,dubois2024lengthcontrolled}. By contrast, chance-adjusted IRA metrics such as Krippendorff's $\alpha$ and Randolph's $\kappa$ are far less commonly used as the primary judge-vs.-human validation metric. Clarifying this distinction makes explicit which parts of our empirical analysis address IRA metrics directly (Tables~\ref{tab:nliresults}, \ref{tab:preferencedataperformnce}, \ref{App:tab:mtbenchfull}, and~\ref{App:tab:resulscatdataset}; Fig.~\ref{fig:snlikrippallmodels}) and which additionally examine rank correlations on ordinal scales (Tables~\ref{tab:OrdinalSummEval}, \ref{App:tab:summevalfull}, and~\ref{app:tab:topicalchatoverall}; Fig.~\ref{fig:random_labbeller}).
++While chance-adjusted IRA coefficients such as Krippendorff's $\alpha$, Fleiss's $\kappa$, and Randolph's $\kappa$ are standard for measuring human-to-human annotation reliability, NLG meta-evaluation and LLM-as-a-Judge benchmarks predominantly validate automatic metrics and direct-score judges against humans using \textit{statistical correlation} coefficients---specifically Pearson's $r$, Spearman's $\rho$, and Kendall's $\tau$ \citep{Zhang2020BERTScore,10.1162/tacl_a_00373,deutsch-etal-2022-examining,chiang-lee-2023-closer,liu-etal-2023-g,kim2024prometheus,kim2024prometheus2}, alongside ongoing work on tie calibration and resampling \citep{10.1162/tacl_a_00417,deutsch2023tiesmattermetaevaluatingmodern}. In pairwise-preference benchmarks, judges are typically evaluated via agreement accuracy against human majority or system-level ranking correlations (such as Spearman's $\rho$) against human preference leaderboards \citep{zheng2023judging,chiang2024chatbot,dubois2024lengthcontrolled}. By contrast, chance-adjusted IRA metrics such as Krippendorff's $\alpha$ and Randolph's $\kappa$ are far less commonly used as the primary judge-vs.-human validation metric, making imprecise umbrella use of ``correlation'' across both families a source of confusion. Clarifying this distinction makes explicit which parts of our empirical analysis address IRA metrics directly (Tables~\ref{tab:nliresults}, \ref{tab:preferencedataperformnce}, \ref{App:tab:mtbenchfull}, and~\ref{App:tab:resulscatdataset}; Fig.~\ref{fig:snlikrippallmodels}) and which additionally examine rank correlations on ordinal scales (Tables~\ref{tab:OrdinalSummEval}, \ref{app:tab:toydatasetresults}, \ref{App:tab:summevalfull}, and~\ref{app:tab:topicalchatoverall}; Fig.~\ref{fig:random_labbeller} and Appendix~Figs.~\ref{app:fig:SummEvalNoiseImpact} and~\ref{app:fig:rougevis}).
 +
 +\paragraph{Future work on statistical correlations under human uncertainty.}
-+The present paper reports Spearman's $\rho$ and Kendall's $\tau$ only on ordinal HM comparisons (Tables~\ref{tab:OrdinalSummEval}, \ref{App:tab:summevalfull}, and~\ref{app:tab:topicalchatoverall}) and the 2-rater synthetic simulation (Fig.~\ref{fig:random_labbeller}), and does \emph{not} evaluate Pearson's $r$. Extending uncertainty-aware analysis to statistical correlation metrics suggests three concrete directions for future work:
-+\begin{enumerate}[topsep=2pt, partopsep=0pt, itemsep=2pt, leftmargin=*]
++The present paper reports Spearman's $\rho$ and Kendall's $\tau$ only on ordinal HM comparisons (Tables~\ref{tab:OrdinalSummEval}, \ref{app:tab:toydatasetresults}, \ref{App:tab:summevalfull}, and~\ref{app:tab:topicalchatoverall}; Appendix~Figs.~\ref{app:fig:SummEvalNoiseImpact} and~\ref{app:fig:rougevis}) and the 2-rater synthetic simulation (Fig.~\ref{fig:random_labbeller}), and does \textit{not} evaluate Pearson's $r$---even internally when aggregating SummEval ratings by the mean ($H^\mu M^\mu$ in Tables~\ref{tab:OrdinalSummEval} and~\ref{App:tab:summevalfull}) or when evaluating continuous Rouge-1 scores (Section~\ref{sec:typeofdatacollected} and Appendix~Fig.~\ref{app:fig:rougevis}). Extending uncertainty-aware analysis to statistical correlation metrics suggests three concrete directions for future work:
++\begin{enumerate}[topsep=1pt, partopsep=0pt, itemsep=1pt, leftmargin=*]
 +    \item \textbf{Stratifying Pearson's $r$ by human uncertainty on direct-score judges:} Evaluating direct-score LLM judges under Pearson's $r$ stratified by human agreement reveals a failure mode distinct from IRA. Because Pearson's $r$ is invariant under positive affine transformations ($\mathrm{Corr}(aS+b, H) = \mathrm{Corr}(S, H)$ for any $a > 0$ and $b \in \mathbb{R}$), it is blind to additive calibration bias and multiplicative scale shifts even when humans unanimously agree.
-+    \item \textbf{Sampled vs.\ mean-collapsed judges under Pearson's $r$:} Consider conditionally independent human ratings $H_1, H_2 \sim p^*(\cdot \mid X)$ given item $X$, with conditional mean $\mu(X) = \mathbb{E}[H \mid X]$ and conditional within-item variance $\sigma^2(X) = \mathrm{Var}(H \mid X)$ (assuming $0 < \mathrm{Var}(\mu(X)) < \infty$ and $\mathbb{E}[\sigma^2(X)] < \infty$). By the law of total covariance and total variance, the human-to-human Pearson correlation equals the signal-to-total-variance ratio:
++    \item \textbf{Sampled vs.\ mean-collapsed judges under Pearson's $r$:} Consider conditionally independent human ratings $H_1, H_2 \sim p^*(\cdot \mid X)$ given item $X$, with conditional mean $\mu(X) = \mathbb{E}[H \mid X]$ and conditional within-item variance $\sigma^2(X) = \mathrm{Var}(H \mid X)$ (assuming $0 < \mathrm{Var}(\mu(X)) < \infty$ and $0 < \mathbb{E}[\sigma^2(X)] < \infty$, so $0 < r_{\mathrm{HH}} < 1$; if $\mathbb{E}[\sigma^2(X)] = 0$, $r_{\mathrm{HH}} = \sqrt{r_{\mathrm{HH}}} = 1$). By the law of total covariance and total variance, the human-to-human Pearson correlation equals the signal-to-total-variance ratio:
 +    \begin{equation}\label{eq:pearson_hh}
-+        \mathrm{Corr}(H_1, H_2) = \rho = \frac{\mathrm{Var}(\mu(X))}{\mathrm{Var}(\mu(X)) + \mathbb{E}[\sigma^2(X)]}.
++        \mathrm{Corr}(H_1, H_2) = r_{\mathrm{HH}} = \frac{\mathrm{Var}(\mu(X))}{\mathrm{Var}(\mu(X)) + \mathbb{E}[\sigma^2(X)]}.
 +    \end{equation}
-+    A judge $J$ that samples truthfully from $p^*(\cdot \mid X)$ (conditionally independent of $H_1$ given $X$) achieves $\mathrm{Corr}(J, H_1) = \rho$, whereas a collapsed conditional-mean judge $J_{\mathrm{mean}} = \mu(X)$ removes the within-item noise term from its denominator and achieves
++    A judge $J$ that samples truthfully from $p^*(\cdot \mid X)$ (conditionally independent of $H_1$ given $X$) achieves $\mathrm{Corr}(J, H_1) = r_{\mathrm{HH}}$, whereas a collapsed conditional-mean judge $J_{\mathrm{mean}} = \mu(X)$ removes the within-item noise term from its denominator and achieves
 +    \begin{equation}\label{eq:pearson_collapsed}
-+        \mathrm{Corr}(\mu(X), H_1) = \sqrt{\rho} > \rho \qquad \text{whenever } 0 < \rho < 1,
++        \mathrm{Corr}(\mu(X), H_1) = \sqrt{r_{\mathrm{HH}}} > r_{\mathrm{HH}} \qquad \text{whenever } 0 < r_{\mathrm{HH}} < 1,
 +    \end{equation}
 +    providing an analytical counterpart under Pearson's $r$ to deterministic or majority-predicting judges exceeding HH agreement under high human uncertainty.
 +    \item \textbf{Item-level strictly proper scoring rules:} Complementing bin-level JSD ($JS_b$) with item-level strictly proper scoring rules \citep{gneiting2007strictly}---such as the Brier score \citep{brier1950verification}, cross-entropy / log score \citep{good1952rational}, and the ranked probability score (RPS) for ordinal scales \citep{epstein1969scoring,murphy1971note}---separates probabilistic forecasts that share a conditional mean (cf.\ \citealp{murphy1988skill} on MSE decomposition versus correlation) and yields unbiased population risk estimates even from a single held-out rating per item without bin pooling.
 +\end{enumerate} 
 +
 +
++\vspace{-5pt}
  \subsubsection*{Acknowledgments}
  We would like to thank Saab Mansour for reviewing our paper and providing valuable feedback.
  
-@@ -537,7 +562,7 @@
+@@ -537,7 +564,7 @@
  \newpage
  \subsection{Impact of label uncertainty on ordinal SummEval dataset}\label{app:SummEvalSample}
  
@@ -194,7 +198,7 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
  
  
  
-@@ -549,7 +574,7 @@
+@@ -549,7 +576,7 @@
       \includegraphics[width=0.32\linewidth]{images/fluency_summeval_geval_True_simulate_kdorff_no_legend.pdf}
      \includegraphics[width=0.32\linewidth]{images/fluency_summeval_sonnet_True_simulate_kdorff_no_legend.pdf}
      \includegraphics[width=0.32\linewidth]{images/fluency_summeval_mistral_True_simulate_kdorff_no_legend.pdf}
@@ -203,7 +207,7 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
      \label{app:fig:SummEvalNoiseImpact}
  \end{figure}
  
-@@ -701,7 +726,7 @@
+@@ -701,7 +728,7 @@
  \subsection{Toy example: Application of binned-JSD and where it can a better metric}\label{App:sec:toyexamplebinnedjsd}
  The use of binned-JSD solves a specific problem, where a single majority label is not sufficient to represent the human preference, as mentioned in section 4.2.
  
@@ -212,7 +216,7 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
  
  
  \begin{table}[h!]
-@@ -737,7 +762,7 @@
+@@ -737,7 +764,7 @@
      \label{app:tab:toydatasetresults}
  \end{table}
  
@@ -221,9 +225,9 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
  
  Hence, our recommendation in Section~\ref{sec:recommendation} for  stratification, visualization and multi-metric reporting so we can interpret the strengths and gaps in the metrics.
  
-diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/misc/case_study.tex /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/misc/case_study.tex
+diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/misc/case_study.tex paper_ira_revision/misc/case_study.tex
 --- /tmp/arxiv_2410_03775v3_orig/src/misc/case_study.tex	2025-01-26 01:52:30
-+++ /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/misc/case_study.tex	2026-12-01 11:14:35
++++ paper_ira_revision/misc/case_study.tex	2026-12-01 11:14:35
 @@ -53,23 +53,23 @@
                                    \hline
  \end{tabular}}
@@ -288,9 +292,9 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
        \label{app:fig:topicalchatnatural}
    \end{figure}
  
-diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/misc/fig_main_nli.tex /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/misc/fig_main_nli.tex
+diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/misc/fig_main_nli.tex paper_ira_revision/misc/fig_main_nli.tex
 --- /tmp/arxiv_2410_03775v3_orig/src/misc/fig_main_nli.tex	2025-01-26 01:52:30
-+++ /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/misc/fig_main_nli.tex	2026-12-01 11:14:29
++++ paper_ira_revision/misc/fig_main_nli.tex	2026-12-01 11:14:29
 @@ -19,6 +19,6 @@
          \scriptsize \textbf{Llama} \\  % Title for the third graph
          \includegraphics[width=\linewidth]{images/results_llama31_8b_mnlimatched_kdorff_simulation_no_y.pdf}
@@ -300,9 +304,9 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
      \label{fig:snlikrippallmodels}
  \end{figure}
 \ No newline at end of file
-diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/misc/fig_main_sim.tex /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/misc/fig_main_sim.tex
+diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/misc/fig_main_sim.tex paper_ira_revision/misc/fig_main_sim.tex
 --- /tmp/arxiv_2410_03775v3_orig/src/misc/fig_main_sim.tex	2025-01-26 01:52:30
-+++ /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/misc/fig_main_sim.tex	2026-12-01 11:14:30
++++ paper_ira_revision/misc/fig_main_sim.tex	2026-12-01 11:14:30
 @@ -4,6 +4,6 @@
      \includegraphics[width=0.49\linewidth]{images/random_binary_simuation.pdf}
  \includegraphics[width=0.49\linewidth]{images/random_ordinal_simuation.pdf}
@@ -311,9 +315,9 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
 +\caption{Simulating the impact of  uncertainty  by comparing with an automatic random  labeler (\textbf{R}). When the proportion of samples with  uncertainty is higher, even a random labeler can \textit{appear} to have higher IRA (nominal: \% Agreement, Randolph's-$\kappa$, Krippendorff's-$\alpha$; ordinal: Krippendorff's-$\alpha$) or rank correlation (ordinal: Kendall's-$\tau$, Spearman's-$\rho$) with a majority ($\text{H}^w$) or median ({$\overline{\text{H}}$}) human label. As the proportion of samples with consistency increases,  the weakness of the random labeler become evident.} 
  \label{fig:random_labbeller}
  \end{figure}
-diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/misc/preference_full.tex /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/misc/preference_full.tex
+diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/misc/preference_full.tex paper_ira_revision/misc/preference_full.tex
 --- /tmp/arxiv_2410_03775v3_orig/src/misc/preference_full.tex	2025-01-26 01:52:30
-+++ /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/misc/preference_full.tex	2026-12-01 11:14:32
++++ paper_ira_revision/misc/preference_full.tex	2026-12-01 11:14:32
 @@ -55,6 +55,6 @@
  \bottomrule
  \end{tabular}
@@ -323,9 +327,9 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
  \label{App:tab:mtbenchfull}
  \end{table}
 \ No newline at end of file
-diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/misc/tab_main_mtbench.tex /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/misc/tab_main_mtbench.tex
+diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/misc/tab_main_mtbench.tex paper_ira_revision/misc/tab_main_mtbench.tex
 --- /tmp/arxiv_2410_03775v3_orig/src/misc/tab_main_mtbench.tex	2025-01-26 01:52:30
-+++ /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/misc/tab_main_mtbench.tex	2026-12-01 11:24:16
++++ paper_ira_revision/misc/tab_main_mtbench.tex	2026-12-01 11:24:16
 @@ -34,8 +34,8 @@
   &  & 3. PA: [60,80) (20) & B & 0.50 & \mycolorbox{LightBlue}{0.08} & 0.81 & 0.22 & \mycolorbox{LightBlue}{-0.15} & 0.19 & 0.68 & 0.50 & 0.50 & 0.06 & \mycolorbox{Dandelion}{0.20} & \mycolorbox{BurntOrange}{0.17} & \mycolorbox{Dandelion}{0.25} & \mycolorbox{Dandelion}{0.25} & B & 0.45 & 0.05 \\
  \bottomrule
@@ -338,9 +342,9 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
  \vspace{-5pt}
  \end{table}
 \ No newline at end of file
-diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/misc/tab_main_nli.tex /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/misc/tab_main_nli.tex
+diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/misc/tab_main_nli.tex paper_ira_revision/misc/tab_main_nli.tex
 --- /tmp/arxiv_2410_03775v3_orig/src/misc/tab_main_nli.tex	2025-01-26 01:52:30
-+++ /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/misc/tab_main_nli.tex	2026-12-01 11:14:29
++++ paper_ira_revision/misc/tab_main_nli.tex	2026-12-01 11:14:29
 @@ -31,7 +31,7 @@
   & $\text{unique}=3$ (3\%) & \mycolorbox{LightBlue}{-0.05} & 0.94 & 0.47 & \mycolorbox{LightBlue}{-0.53} & \mycolorbox{LightBlue}{0.60} & 0.66 & \mycolorbox{LightBlue}{-0.06} & \mycolorbox{LightBlue}{-0.05} & 0.47 & \mycolorbox{LightBlue}{-0.53} & \mycolorbox{LightBlue}{-0.05} & 0.50 & \mycolorbox{LightBlue}{-0.55} \\
  \bottomrule
@@ -351,9 +355,9 @@ diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md -
  \label{tab:nliresults}
  \end{table}
 \ No newline at end of file
-diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/misc/tab_main_summeval.tex /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/misc/tab_main_summeval.tex
+diff -ru --exclude=beyond_ira_revised.pdf --exclude=ATTRIBUTION_AND_CHANGES.md --exclude=original_to_revised.diff /tmp/arxiv_2410_03775v3_orig/src/misc/tab_main_summeval.tex paper_ira_revision/misc/tab_main_summeval.tex
 --- /tmp/arxiv_2410_03775v3_orig/src/misc/tab_main_summeval.tex	2025-01-26 01:52:30
-+++ /Users/brandomiranda/.worktrees/BeyondCorrelation/ira-terminology-pr/paper_ira_revision/misc/tab_main_summeval.tex	2026-12-01 11:14:31
++++ paper_ira_revision/misc/tab_main_summeval.tex	2026-12-01 11:14:31
 @@ -35,7 +35,7 @@
  \bottomrule
  \end{tabular}

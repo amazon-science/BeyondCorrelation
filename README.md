@@ -28,7 +28,7 @@ We uncover two critical observations about the relationship between human and ma
 
 1. When human labels are inconsistent or uncertain (e.g., opinions or preferences), machines can appear to achieve higher inter-rater agreement with the majority human label than humans do with each other!
 2. This gives a false impression that automatic evaluations are as good as or better than human agreement.
-When human labels are consistent, machine-to-human (HM) agreement drops significantly below human-to-human (HH) agreement.
+When human labels are consistent, human-to-machine (HM) agreement drops significantly below human-to-human (HH) agreement.
 
 ## 🚀 Getting Started
 
