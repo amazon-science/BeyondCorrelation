@@ -1,0 +1,60 @@
+\begin{table}[htb]
+\setlength{\tabcolsep}{4pt}
+\setlength\extrarowheight{3pt}
+\centering 
+\resizebox{1.0\columnwidth}{!}
+{
+
+\begin{tabular}{llllrrrrrrrrrrrrrrlrr}
+\toprule
+ & & & & & \multicolumn{5}{c}{Krippendorff's-$\alpha$} & \multicolumn{3}{c}{\% Agreement} & \multicolumn{1}{c}{$JS_b$} & \multicolumn{2}{c}{Fleiss-$\kappa$} & \multicolumn{2}{c}{Randolph-$\kappa$}&\multicolumn{3}{c}{LJ Winrate}\\\cmidrule(lr){6-10}\cmidrule(lr){11-13}\cmidrule(lr){14-14}\cmidrule(lr){15-16}\cmidrule(lr){17-18}\cmidrule(lr){19-21}
+MP (A vs B) & LJ & Partition (\# samples) & \multicolumn{2}{c|}{Human} & HH & MM & $\text{H}^w\text{M}^w$ & $\Delta$ & $\text{H}'\text{M}^w$  & HH & $\text{H}^w\text{M}^w$ &$\text{H}'\text{M}^w$ & HM & $\text{H}^w\text{M}^w$ & $\text{H}'\text{M}^w$ & $\text{H}^w\text{M}^w$ & $\text{H}'\text{M}^w$ & W & WR& $\Delta$ \\
+\midrule
+\multirow[c]{10}{*}{$\langle$Alp, Gp3$\rangle$} & \multirow[c]{5}{*}{GPT} & 1. All (52) & B & 0.79 & 0.24 & - & 0.32 & -0.08 & 0.20 & 0.81 & 0.77 & 0.67 & 0.11 & 0.31 & 0.19 & 0.65 & 0.51 & B & 0.81 & 0.02 \\
+ &  & 2. P-HH (26) & B & 0.92 & \mycolorbox{ProcessBlue}{1.00} & - & -0.05 & \mycolorbox{ProcessBlue}{1.05} & -0.05 & 1.00 & 0.85 & 0.85 & 0.13 & -0.07 & -0.07 & 0.77 & 0.77 & B & 0.92 & 0.00 \\
+  &  & 3. HH: [80,100) (1) & B & 1.00 & 0.00 & - & - & - & 0.00 & 0.83 & 1.00 & 0.00 & 0.25 & - & -1.00 & - & -1.00 & B & 1.00 & 0.00 \\
+ &  & 4. HH: [60,80) (18) & B & 0.61 & -0.04 & - & 0.36 & -0.40 & 0.21 & 0.68 & 0.67 & 0.56 & 0.22 & 0.34 & 0.18 & 0.50 & 0.33 & B & 0.67 & 0.06 \\
+
+ &  & 5. HH: [0,60) (7) & B & 0.71 & \mycolorbox{LightBlue}{-0.18} & - & 0.35 &  \mycolorbox{LightBlue}{-0.53} & -0.02 & 0.46 & 0.71 & 0.43 & 0.32 & 0.30 & -0.10 & 0.43 & 0.14 & B & 0.71 & 0.00 \\
+\cline{2-21}
+ & \multirow[c]{5}{*}{Sonnet} & 1. All (52) & B & 0.79 & 0.24 & 0.90 & 0.01 & 0.23 & 0.09 & 0.81 & 0.73 & 0.71 & 0.18 & 0.00 & 0.08 & 0.60 & 0.57 & B & 0.90 & 0.12 \\
+ &  & 2. P-HH (26) & B & 0.92 & \mycolorbox{ProcessBlue}{1.00} & 1.00 & -0.02 & \mycolorbox{ProcessBlue}{1.02} & -0.02 & 1.00 & 0.92 & 0.92 & 0.17 & -0.04 & -0.04 & 0.85 & 0.85 & B & 1.00 & 0.08 \\
+  &  & 3. HH: [80,100) (1) & B & 1.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.83 & 0.00 & 0.00 & 0.36 & -1.00 & -1.00 & -1.00 & -1.00 & T & 1.00 & 0.00 \\
+ &  & 4. HH: [60,80) (18) & B & 0.61 & -0.04 & 0.93 & -0.04 & 0.00 & 0.13 & 0.68 & 0.50 & 0.56 & 0.17 & -0.07 & 0.11 & 0.25 & 0.33 & B & 0.78 & 0.17 \\
+
+ &  & 5. HH: [0,60) (7) & B & 0.71 & \mycolorbox{LightBlue}{-0.18} & 1.00 & -0.08 & \mycolorbox{LightBlue}{-0.10} & -0.18 & 0.46 & 0.71 & 0.43 & 0.51 & -0.17 & -0.27 & 0.43 & 0.14 & B & 1.00 & 0.29 \\
+\cline{1-21} \cline{2-21}
+\multirow[c]{10}{*}{$\langle$Cld, Gp3$\rangle$} & \multirow[c]{5}{*}{GPT} & 1. All (36) & A & 0.39 & 0.40 & - & 0.54 & -0.14 & 0.30 & 0.79 & 0.69 & 0.53 & 0.11 & 0.54 & 0.29 & 0.54 & 0.29 & A & 0.39 & 0.00 \\
+ &  & 2. P-HH (14) & B & 0.64 & \mycolorbox{ProcessBlue}{1.00} & - & 0.25 & \mycolorbox{ProcessBlue}{0.75} & 0.25 & 1.00 & 0.57 & 0.57 & 0.10 & 0.22 & 0.22 & 0.36 & 0.36 & B & 0.57 & 0.07 \\
+  &  & 3. HH: [80,100) (0) & - & - & - & - & - & - & - & - & - & - & 0.00 & - & - & - & - & - & - & - \\
+ &  & 4. HH: [60,80) (21) & A & 0.52 & \mycolorbox{LightBlue}{-0.02} & - & 0.58 & \mycolorbox{LightBlue}{-0.60} & 0.28 & 0.67 & 0.76 & 0.52 & 0.12 & 0.57 & 0.26 & 0.64 & 0.29 & A & 0.52 & 0.00 \\
+
+ &  & 5. HH: [0,60) (1) & A & 1.00 & 0.00 & - & - & - & 0.00 & 0.40 & 1.00 & 0.00 & 0.52 & - & -1.00 & - & -1.00 & A & 1.00 & 0.00 \\
+\cline{2-21}
+ & \multirow[c]{5}{*}{Sonnet} & 1. All (36) & A & 0.39 & 0.40 & 0.78 & 0.36 & 0.05 & 0.18 & 0.79 & 0.58 & 0.47 & 0.17 & 0.35 & 0.16 & 0.38 & 0.21 & A & 0.56 & 0.17 \\
+ &  & 2. P-HH (14) & B & 0.64 & \mycolorbox{ProcessBlue}{1.00} & 0.56 & -0.07 & \mycolorbox{ProcessBlue}{1.07} & -0.07 & 1.00 & 0.43 & 0.43 & 0.24 & -0.11 & -0.11 & 0.14 & 0.14 & B & 0.64 & 0.00 \\
+  &  & 3. HH: [80,100) (0) & - & - & - & - & - &  - & - & - & - & - & 0.00 & - & - & - & - & - & - & - \\
+ &  & 4. HH: [60,80) (21) & A & 0.52 & \mycolorbox{LightBlue}{-0.02} & 0.86 & 0.37 & \mycolorbox{LightBlue}{-0.39} & 0.18 & 0.67 & 0.67 & 0.48 & 0.19 & 0.35 & 0.16 & 0.50 & 0.21 & A & 0.67 & 0.14 \\
+
+ &  & 5. HH: [0,60) (1) & A & 1.00 & 0.00 & 1.00 & - & - & - & 0.40 & 1.00 & 1.00 & 0.52 & - & - & - & - & A & 1.00 & 0.00 \\
+\cline{1-21} \cline{2-21}
+\multirow[c]{10}{*}{$\langle$Gp3, Gp4$\rangle$} & \multirow[c]{5}{*}{GPT} & 1. All (38) & B & 0.53 & 0.26 & - & \mycolorbox{LimeGreen}{0.27} & -0.01 & 0.11 & 0.74 & \mycolorbox{LimeGreen}{0.61} & 0.50 & \mycolorbox{LimeGreen}{0.18} & \mycolorbox{LimeGreen}{0.26} & 0.10 & \mycolorbox{LimeGreen}{0.41} & 0.25 & B & 0.74 & \mycolorbox{SpringGreen}{0.21} \\
+ &  & 2. P-HH (11) & B & 0.82 & \mycolorbox{ProcessBlue}{1.00} & - & 0.64 & \mycolorbox{ProcessBlue}{0.36} & 0.64 & 1.00 & 0.91 & 0.91 & 0.16 & 0.63 & 0.63 & 0.86 & 0.86 & B & 0.91 & 0.09 \\
+ &  & 3. HH: [80,100) (2) & T & 1.00 & -0.12 & - & 0.00 & -0.12 & 0.00 & 0.80 & 0.50 & 0.50 & 0.23 & -0.33 & -0.33 & 0.00 & 0.00 & B & 0.50 & 0.50 \\
+ &  & 4. HH: [60,80) (20) & B & 0.50 & 0.08 & - & 0.24 & \mycolorbox{LightBlue}{-0.17} & -0.12 & 0.68 & 0.55 & 0.30 & 0.21 & \mycolorbox{BurntOrange}{0.22} & \mycolorbox{Dandelion}{-0.15} & \mycolorbox{BurntOrange}{0.33} & \mycolorbox{Dandelion}{-0.05} & B & 0.65 & 0.15 \\
+ 
+ &  & 5. HH: [0,60) (5) & A & 0.60 & \mycolorbox{LightBlue}{-0.27} & - & -0.24 & \mycolorbox{Yellow}{-0.02} & -0.08 & 0.40 & 0.20 & 0.40 & 0.38 & -0.38 & -0.20 & -0.20 & -0.20 & B & 0.80 & 0.20 \\
+\cline{2-21}
+ & \multirow[c]{5}{*}{Sonnet} & 1. All (38) & B & 0.53 & 0.26 & 0.76 & \mycolorbox{SpringGreen}{0.20} & 0.06 & 0.32 & 0.74 & \mycolorbox{SpringGreen}{0.50} & 0.58 & \mycolorbox{SpringGreen}{0.13} & \mycolorbox{SpringGreen}{0.19} & 0.31 & \mycolorbox{SpringGreen}{0.25} & 0.37 & B & 0.45 & \mycolorbox{LimeGreen}{0.08} \\
+ &  & 2. P-HH (11) & B & 0.82 & \mycolorbox{ProcessBlue}{1.00} & 0.66 & 0.19 & \mycolorbox{ProcessBlue}{0.81} & 0.19 & 1.00 & 0.64 & 0.64 & 0.28 & 0.15 & 0.15 & 0.45 & 0.45 & B & 0.64 & 0.18 \\
+  &  & 3. HH: [80,100) (2) & T & 1.00 & -0.12 & 0.12 & - & - & - & 0.80 & 1.00 & 1.00 & 0.07 & - & - & - & - & T & 1.00 & 0.00 \\
+ &  & 4. HH: [60,80) (20) & B & 0.50 & 0.08 & 0.81 & 0.22 & \mycolorbox{LightBlue}{-0.15} & 0.46 & 0.68 & 0.50 & 0.65 & 0.06 & \mycolorbox{Dandelion}{0.20} & \mycolorbox{BurntOrange}{0.44} & \mycolorbox{Dandelion}{0.25} & \mycolorbox{Dandelion}{0.48} & B & 0.45 & 0.05 \\
+
+ &  & 5. HH: [0,60) (5) & A & 0.60 & \mycolorbox{LightBlue}{-0.27} & 0.64 & -0.45 & \mycolorbox{Yellow}{0.19} & -0.41 & 0.40 & 0.00 & 0.00 & 0.49 & -0.61 & -0.56 & -0.50 & -0.50 & T & 0.80 & 0.20 \\
+\cline{1-21} \cline{2-21}
+\bottomrule
+\end{tabular}
+}
+\caption{All stratification results for MTBench. MTBench has varying number of 3 to 5  human annotations per item to select preferences A, B or tie. Hence, possible values for stratification by percentage agreement (PA), so if an item contains 5 annotations (human labels), then possible stratification groups  that the item can belong to by PA on the majority label are 5/5=100\%, 4/5=80\%, 3/5=60\% or lesser. Please note that many of these partitions have 0 or less than 5 samples. With \mycolorbox{LightBlue}{higher proportion of noisy or uncertain samples} the HM agreement seems to outperform HH agreement. The  exceptions to this finding are \mycolorbox{Yellow}{highlighted}, and for these the sample size is quite small ($\leq 5$).}
+\label{App:tab:mtbenchfull}
+\end{table}

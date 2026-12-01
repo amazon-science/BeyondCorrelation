@@ -1,0 +1,41 @@
+\begin{table}[t]
+    \setlength{\tabcolsep}{4pt}
+    \setlength\extrarowheight{3pt}
+    \centering 
+    \resizebox{1.0\columnwidth}{!}
+    {
+    \begin{tabular}{lcl|cc|ccccc|ccc|c|cc|cc|ccc}
+\toprule
+ & & & & & \multicolumn{5}{c}{Krippendorff's-$\alpha$} & \multicolumn{3}{c}{\% Agreement} & \multicolumn{1}{c}{$JS_b$} & \multicolumn{2}{c}{Fleiss-$\kappa$} & \multicolumn{2}{c}{Randolph-$\kappa$}&\multicolumn{3}{c}{LJ Winrate}\\\cmidrule(lr){6-10}\cmidrule(lr){11-13}\cmidrule(lr){14-14}\cmidrule(lr){15-16}\cmidrule(lr){17-18}\cmidrule(lr){19-21}
+MP (A vs B) & LJ & Partition (\# samples) & \multicolumn{2}{c|}{Human} & HH & MM & $\text{H}^w\text{M}^w$ & $\Delta$ & $\text{H}'\text{M}^w$  & HH & $\text{H}^w\text{M}^w$ &$\text{H}'\text{M}^w$ & HM & $\text{H}^w\text{M}^w$ & $\text{H}'\text{M}^w$ & $\text{H}^w\text{M}^w$ & $\text{H}'\text{M}^w$ & W & WR& $\Delta$ \\
+\midrule
+\multirow[c]{6}{*}{$\langle$Alp, Gp3$\rangle$} & \multirow[c]{3}{*}{GPT} & 1. All (52) & B & 0.79 & 0.24 & - & 0.32 & -0.08 & 0.29 & 0.81 & 0.77 & 0.75 & 0.11 & 0.31 & 0.28 & 0.65 & 0.62 & B & 0.81 & 0.02 \\
+ &  & 2. PA = 1 (26) & B & 0.92 & \mycolorbox{ProcessBlue}{1.00} & - & -0.05 & \mycolorbox{ProcessBlue}{1.05} & -0.05 & 1.00 & 0.85 & 0.85 & 0.13 & -0.07 & -0.07 & 0.77 & 0.77 & B & 0.92 & 0.00 \\
+ &  & 3. PA: [60,80) (18) & B & 0.61 & \mycolorbox{LightBlue}{-0.04} & - & 0.36 & \mycolorbox{LightBlue}{-0.40} & 0.28 & 0.68 & 0.67 & 0.61 & 0.22 & 0.34 & 0.26 & 0.50 & 0.42 & B & 0.67 & 0.06 \\
+\cmidrule(lr){2-3}
+ & \multirow[c]{3}{*}{Sonnet} & 1. All (52) & B & 0.79 & 0.24 & 0.90 & 0.01 & 0.23 & 0.11 & 0.81 & 0.73 & 0.73 & 0.18 & 0.00 & 0.10 & 0.60 & 0.60 & B & 0.90 & 0.12 \\
+ &  & 2. PA = 1 (26) & B & 0.92 & \mycolorbox{ProcessBlue}{1.00} & 1.00 & -0.02 & \mycolorbox{ProcessBlue}{1.02} & -0.02 & 1.00 & 0.92 & 0.92 & 0.17 & -0.04 & -0.04 & 0.85 & 0.85 & B & 1.00 & 0.08 \\
+ &  & 3. PA: [60,80) (18) & B & 0.61 & \mycolorbox{LightBlue}{-0.04} & 0.93 & -0.04 & \mycolorbox{LightBlue}{0.00} & 0.18 & 0.68 & 0.50 & 0.61 & 0.17 & -0.07 & 0.16 & 0.25 & 0.42 & B & 0.78 & 0.17 \\
+\midrule
+\multirow[c]{6}{*}{$\langle$Cld, Gp3$\rangle$} & \multirow[c]{3}{*}{GPT} & 1. All (36) & A & 0.39 & 0.40 & - & 0.54 & -0.14 & 0.34 & 0.79 & 0.69 & 0.56 & 0.11 & 0.54 & 0.33 & 0.54 & 0.33 & A & 0.39 & 0.00 \\
+ &  & 2. PA = 1 (14) & B & 0.64 & \mycolorbox{ProcessBlue}{1.00} & - & 0.25 & \mycolorbox{ProcessBlue}{0.75} & 0.25 & 1.00 & 0.57 & 0.57 & 0.10 & 0.22 & 0.22 & 0.36 & 0.36 & B & 0.57 & 0.07 \\
+ &  & 3. PA: [60,80) (21) & A & 0.52 & \mycolorbox{LightBlue}{-0.02} & - & 0.58 & \mycolorbox{LightBlue}{-0.60} & 0.35 & 0.67 & 0.76 & 0.57 & 0.12 & 0.57 & 0.34 & 0.64 & 0.36 & A & 0.52 & 0.00 \\
+\cmidrule(lr){2-3}
+ & \multirow[c]{3}{*}{Sonnet} & 1. All (36) & A & 0.39 & 0.40 & 0.78 & 0.36 & 0.05 & 0.18 & 0.79 & 0.58 & 0.47 & 0.17 & 0.35 & 0.17 & 0.38 & 0.21 & A & 0.56 & 0.17 \\
+ &  & 2. PA = 1 (14) & B & 0.64 & \mycolorbox{ProcessBlue}{1.00} & 0.56 & -0.07 & \mycolorbox{ProcessBlue}{1.07} & -0.07 & 1.00 & 0.43 & 0.43 & 0.24 & -0.11 & -0.11 & 0.14 & 0.14 & B & 0.64 & 0.00 \\
+ &  & 3. PA: [60,80) (21) & A & 0.52 & \mycolorbox{LightBlue}{-0.02} & 0.86 & 0.37 & \mycolorbox{LightBlue}{-0.39} & 0.09 & 0.67 & 0.67 & 0.48 & 0.19 & 0.35 & 0.07 & 0.50 & 0.21 & A & 0.67 & 0.14 \\
+\midrule
+\multirow[c]{6}{*}{$\langle$Gp3, Gp4$\rangle$} & \multirow[c]{3}{*}{GPT} & 1. All (38) & B & 0.53 & 0.26 & - & \mycolorbox{LimeGreen}{0.27} & -0.01 & 0.22 & 0.74 & \mycolorbox{LimeGreen}{0.61} & 0.61 & \mycolorbox{SpringGreen}{0.18} & \mycolorbox{LimeGreen}{0.26} & 0.21 & \mycolorbox{LimeGreen}{0.41} & 0.41 & B & 0.74 & \mycolorbox{SpringGreen}{0.21} \\
+ &  & 2. PA = 1 (11) & B & 0.82 & \mycolorbox{ProcessBlue}{1.00} & - & 0.64 & \mycolorbox{ProcessBlue}{0.36} & 0.64 & 1.00 & 0.91 & 0.91 & 0.16 & 0.63 & 0.63 & 0.86 & 0.86 & B & 0.91 & 0.09 \\
+ &  & 3. PA: [60,80) (20) & B & 0.50 & \mycolorbox{LightBlue}{0.08} & - & 0.24 & \mycolorbox{LightBlue}{-0.17} & 0.12 & 0.68 & 0.55 & 0.50 & 0.21 & \mycolorbox{BurntOrange}{0.22} & \mycolorbox{Dandelion}{0.10} & \mycolorbox{BurntOrange}{0.33} & \mycolorbox{Dandelion}{0.25} & B & 0.65 & 0.15 \\
+\cmidrule(lr){2-3}
+ & \multirow[c]{3}{*}{Sonnet} & 1. All (38) & B & 0.53 & 0.26 & 0.76 & \mycolorbox{SpringGreen}{0.20} & 0.06 & 0.15 & 0.74 & \mycolorbox{SpringGreen}{0.50} & 0.50 & \mycolorbox{LimeGreen}{0.13} & \mycolorbox{SpringGreen}{0.19} & 0.14 & \mycolorbox{SpringGreen}{0.25} & 0.25 & B & 0.45 & \mycolorbox{LimeGreen}{0.08} \\
+ &  & 2. PA = 1 (11) & B & 0.82 & \mycolorbox{ProcessBlue}{1.00} & 0.66 & 0.19 & \mycolorbox{ProcessBlue}{0.81} & 0.19 & 1.00 & 0.64 & 0.64 & 0.28 & 0.15 & 0.15 & 0.45 & 0.45 & B & 0.64 & 0.18 \\
+ &  & 3. PA: [60,80) (20) & B & 0.50 & \mycolorbox{LightBlue}{0.08} & 0.81 & 0.22 & \mycolorbox{LightBlue}{-0.15} & 0.19 & 0.68 & 0.50 & 0.50 & 0.06 & \mycolorbox{Dandelion}{0.20} & \mycolorbox{BurntOrange}{0.17} & \mycolorbox{Dandelion}{0.25} & \mycolorbox{Dandelion}{0.25} & B & 0.45 & 0.05 \\
+\bottomrule
+    \end{tabular}
+    } \caption{Stratified performance on preference data with at least 3 human ratings from MT-Bench for model pairs (\textbf{MP}). \mycolorbox{ProcessBlue}{Impact of  human label uncertainty:} When the HH label uncertainty is high, $\text{H}^w\text{M}^w$ can seem better than HH agreement and vice versa. \mycolorbox{LimeGreen}{IRA vs. Win-rate:} While the difference in win-rate between model and human ($\Delta$) can be smaller in one evaluator model (e.g., Sonnet 0.08) compared to another  (e.g., GPT 0.21), the $\text{H}^w\text{M}^w$ IRA can tell an opposite story, as in the example above, GPT has higher agreement with human majority across all IRA metrics except $JS_b$. 
+\mycolorbox{BurntOrange}{LJ ranking and absolute agreement numbers change} depending on reference human $\text{H}'$, mimicking single annotator, under high uncertainty compared to using consensus human majority ($\text{H}^w$).
+}\label{tab:preferencedataperformnce}
+\vspace{-5pt}
+\end{table}

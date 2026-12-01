@@ -1,0 +1,37 @@
+\begin{table}[htb]
+    \centering
+    % \tiny
+\setlength{\tabcolsep}{3pt}
+\resizebox{1.0\columnwidth}{!}{
+\begin{tabular}{ll|cccc|ccc|ccc|ccc}
+\toprule\addlinespace[5pt]
+& \multirow[b]{2}{2.5cm}{\parbox{2.5cm}{Partition by\\ human labels}\\(\% samples)}& \multicolumn{4}{c}{Krippendorff's-$\alpha$} & \multicolumn{3}{c}{\% Agreement} & \multicolumn{3}{c}{Fleiss-$\kappa$} & \multicolumn{3}{c}{Randoph's-$\kappa$}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}\cmidrule(lr){13-15}
+Dataset &  &   HH &   MM &  $\text{H}^w\text{M}^w$ & $\Delta$ & HH & $\text{H}^w\text{M}^w$ & $\Delta$ &  HH & $\text{H}^w\text{M}^w$ & $\Delta$ &  HH & $\text{H}^w\text{M}^w$ & $\Delta$ \\
+\midrule
+\multirow[c]{6}{2cm}{MNLI (matched)} & All (100\%) & 0.70 & 0.96 & 0.72 & -0.02 & 0.88 & 0.82 & 0.07 & 0.70 & 0.72 & -0.02 & 0.70 & 0.72 & -0.03 \\\cmidrule(lr){2-2}
+ & $\text{PA} = 1$ (58\%) & \mycolorbox{ProcessBlue}{1.00} & 0.97 & 0.83 & \mycolorbox{ProcessBlue}{0.17} & \mycolorbox{ProcessBlue}{1.00} & 0.89 & \mycolorbox{ProcessBlue}{0.11} & \mycolorbox{ProcessBlue}{1.00} & 0.83 & \mycolorbox{ProcessBlue}{0.17} & \mycolorbox{ProcessBlue}{1.00} & 0.83 & \mycolorbox{ProcessBlue}{0.17} \\
+ & $0.8 \leq \text{PA} < 1$ (25\%) & 0.39 & 0.95 & 0.66 & -0.27 & 0.80 & 0.78 & 0.02 & 0.39 & 0.66 & -0.27 & 0.40 & 0.67 & -0.27 \\
+ & $0 \leq\text{PA}< 0.8$ (16\%) & 0.04 & 0.93 & 0.37 & -0.33 & 0.60 & 0.61 & -0.01 & 0.04 & 0.37 & -0.33 & 0.07 & 0.42 & -0.34 \\\cmidrule(lr){2-2}
+ & $\text{unique}=2$ (38\%) & 0.28 & 0.95 & 0.56 & -0.28 & 0.73 & 0.72 & 0.01 & 0.28 & 0.56 & -0.28 & 0.30 & 0.58 & -0.28 \\
+ & $\text{unique}=3$ (3\%) & \mycolorbox{LightBlue}{-0.06} & 0.91 & 0.39 & \mycolorbox{LightBlue}{-0.45} & \mycolorbox{LightBlue}{0.60} & 0.63 & \mycolorbox{LightBlue}{-0.03} & \mycolorbox{LightBlue}{-0.06} & 0.39 & \mycolorbox{LightBlue}{-0.45} & \mycolorbox{LightBlue}{-0.05} & 0.44 & \mycolorbox{LightBlue}{-0.49} \\
+\midrule
+\multirow[c]{6}{2cm}{MNLI (mismatched)} & All (100\%) & 0.72 & 0.97 & 0.74 & -0.02 & 0.89 & 0.83 & 0.07 & 0.72 & 0.74 & -0.02 & 0.72 & 0.74 & -0.02 \\\cmidrule(lr){2-2}
+ & $\text{PA} = 1$ (60\%) & \mycolorbox{ProcessBlue}{1.00} & 0.98 & 0.85 & \mycolorbox{ProcessBlue}{0.15} & \mycolorbox{ProcessBlue}{1.00} & 0.90 & \mycolorbox{ProcessBlue}{0.10} & \mycolorbox{ProcessBlue}{1.00} & 0.85 & \mycolorbox{ProcessBlue}{0.15} & \mycolorbox{ProcessBlue}{1.00} & 0.85 & \mycolorbox{ProcessBlue}{0.15} \\
+ & $0.8 \leq \text{PA} < 1$ (24\%) & 0.39 & 0.95 & 0.65 & -0.26 & 0.80 & 0.77 & 0.03 & 0.39 & 0.65 & -0.26 & 0.40 & 0.66 & -0.26 \\
+ & $0 \leq\text{PA}< 0.8$ (14\%) & 0.04 & 0.94 & 0.39 & -0.35 & 0.60 & 0.62 & -0.02 & 0.04 & 0.39 & -0.35 & 0.07 & 0.43 & -0.36 \\\cmidrule(lr){2-2}
+ & $\text{unique}=2$ (36\%) & 0.28 & 0.94 & 0.56 & -0.28 & 0.73 & 0.72 & 0.01 & 0.28 & 0.56 & -0.28 & 0.30 & 0.58 & -0.28 \\
+ & $\text{unique}=3$ (2\%) & \mycolorbox{LightBlue}{-0.06} & 0.94 & 0.41 & \mycolorbox{LightBlue}{-0.46} & \mycolorbox{LightBlue}{0.60} & 0.64 & \mycolorbox{LightBlue}{-0.04} & \mycolorbox{LightBlue}{-0.06} & 0.41 & \mycolorbox{LightBlue}{-0.46} & \mycolorbox{LightBlue}{-0.05} & 0.45 & \mycolorbox{LightBlue}{-0.50} \\
+\midrule
+\multirow[c]{6}{*}{SNLI} & All (100\%) & 0.68 & 0.97 & 0.63 & 0.05 & 0.88 & 0.76 & 0.12 & 0.68 & 0.63 & 0.05 & 0.68 & 0.64 & 0.05 \\\cmidrule(lr){2-2}
+ & $\text{PA} = 1$ (55\%) & \mycolorbox{ProcessBlue}{1.00} & 0.97 & 0.69 & \mycolorbox{ProcessBlue}{0.31} & \mycolorbox{ProcessBlue}{1.00} & 0.80 & \mycolorbox{ProcessBlue}{0.20} & \mycolorbox{ProcessBlue}{1.00} & 0.69 & \mycolorbox{ProcessBlue}{0.31} & \mycolorbox{ProcessBlue}{1.00} & 0.69 & \mycolorbox{ProcessBlue}{0.31} \\
+ & $0.8 \leq \text{PA} < 1$ (28\%) & 0.39 & 0.97 & 0.62 & -0.24 & 0.80 & 0.76 & 0.04 & 0.39 & 0.62 & -0.23 & 0.40 & 0.64 & -0.24 \\
+ & $0 \leq\text{PA}< 0.8$ (15\%) & 0.03 & 0.95 & 0.37 & -0.34 & 0.60 & 0.61 & -0.01 & 0.03 & 0.37 & -0.34 & 0.07 & 0.42 & -0.35 \\\cmidrule(lr){2-2}
+ & $\text{unique}=2$ (41\%) & 0.29 & 0.96 & 0.54 & -0.25 & 0.74 & 0.71 & 0.03 & 0.29 & 0.54 & -0.25 & 0.31 & 0.57 & -0.26 \\
+ & $\text{unique}=3$ (3\%) & \mycolorbox{LightBlue}{-0.05} & 0.94 & 0.47 & \mycolorbox{LightBlue}{-0.53} & \mycolorbox{LightBlue}{0.60} & 0.66 & \mycolorbox{LightBlue}{-0.06} & \mycolorbox{LightBlue}{-0.05} & 0.47 & \mycolorbox{LightBlue}{-0.53} & \mycolorbox{LightBlue}{-0.05} & 0.50 & \mycolorbox{LightBlue}{-0.55} \\
+\bottomrule
+\end{tabular}}
+\caption{Compare HM and HH inter-rater agreement (IRA) measurements on NLI datasets using Sonnet to generate machine labels. The overall IRA scores (All) indicate that the HM agreement is similar to HH. However, when stratifying by percentage agreement (PA) or human unique labels, the difference ($\Delta = \text{HH} - \text{H}^w\text{M}^w$) is \mycolorbox{ProcessBlue}{highest} when the all human labels are the same (PA=1), and $\text{H}^w\text{M}^w$ outperforms HH when \mycolorbox{LightBlue}{certainty is the lowest}. $\text{H}^w$ and $\text{M}^w$ are human and machine majority label.}
+\vspace{-5pt}
+\label{tab:nliresults}
+\end{table}

@@ -1,0 +1,55 @@
+\begin{table}[t]
+ \setlength{\tabcolsep}{4pt}
+\centering\tiny
+ \begin{tabular}{ll|ll||l|rrrrr|r|rrr|rr}
+\toprule
+ % &  &  &  &  & Kdorff_H2H & Kdorff_M2M & Kdorff_H_median_2M_median & Kdorff_h2h_minus_h2m_median & Kdorff_H_another_2M_median & WS_JS_H2M & spearman_H2M & spearman_another_human_2M & spearman_H2M_mean & kendalltau_H2M & kendalltau_another_human_H2M \\
+% criteria & name & spearman_rouge1 & kendalltau_rouge1 & model &  &  &  &  &  &  &  &  &  &  &  \\
+ % & & \multicolumn{2}{c}{Rouge1} & Model &\multicolumn{5}{c}{Krippendorff's-$\alpha$} & \multicolumn{1}{c}{$JS_b$} & \multicolumn{3}{c}{Spearman's-$\rho$}& \multicolumn{2}{c}{Kendall's-$\tau$}\\
+%  \cmidrule(lr){3-4}  \cmidrule(lr){6-10} \cmidrule(lr){11-11} \cmidrule(lr){12-14} \cmidrule(lr){15-16}
+% C & Partition (\% samples) & $\rho$ & $\tau$ &  &  HH & MM & $\overline{\text{H}}\overline{\text{M}}$ & $\Delta$&$\text{H}'\overline{\text{M}}$ & HM & $\overline{\text{H}}\overline{\text{M}}$ &   $\text{H}'\overline{\text{M}}$ & $ \text{H}^\mu \text{M}^\mu$ & $\overline{\text{H}}\overline{\text{M}}$ & $\text{H}'\overline{\text{M}}$ \\
+% \midrule
+& & \multicolumn{2}{c}{Rouge1} & Model &\multicolumn{5}{c}{Krippendorff's-$\alpha$} & \multicolumn{1}{c}{$JS_b$} & \multicolumn{3}{c}{Spearman's-$\rho$}& \multicolumn{2}{c}{Kendall's-$\tau$}\\
+ \cmidrule(lr){3-4}  \cmidrule(lr){6-10} \cmidrule(lr){11-11} \cmidrule(lr){12-14} \cmidrule(lr){15-16}
+C & Partition (\% samples) & $\rho$ & $\tau$ &  &  HH & MM & $\overline{\text{H}}\overline{\text{M}}$ & $\Delta$&$\text{H}'\overline{\text{M}}$ & HM & $\overline{\text{H}}\overline{\text{M}}$ &   $\text{H}'\overline{\text{M}}$ & $ \text{H}^\mu \text{M}^\mu$ & $\overline{\text{H}}\overline{\text{M}}$ & $\text{H}'\overline{\text{M}}$ \\
+\midrule
+\midrule
+\multirow[c]{15}{*}{coherence} & \multirow[c]{3}{*}{1. All (100\%)} & \multirow[c]{3}{*}{0.18} & \multirow[c]{3}{*}{0.14} & G-Eval & 0.55 & 0.74 & 0.31 & 0.25 & 0.29 & 0.39 & 0.53 & 0.47 & 0.57 & 0.47 & 0.41 \\
+ &  &  &  & Mistral & 0.55 & 0.78 & \mycolorbox{Lime}{0.49} & 0.07 & 0.43 & \mycolorbox{Lime}{0.36} & \mycolorbox{Lime}{0.56} & 0.49 & \mycolorbox{Lime}{0.62} & 0.49 & 0.43 \\
+ &  &  &  & Sonnet & 0.55 & 0.83 & 0.24 & 0.32 & 0.22 & 0.51 & 0.34 & 0.33 & 0.41 & 0.30 & 0.29 \\
+\cline{2-16} \cline{3-16} \cline{4-16}
+ & \multirow[c]{3}{*}{2. PA=1 (12\%)} & \multirow[c]{3}{*}{0.36} & \multirow[c]{3}{*}{0.28} & G-Eval & 1.00 & 0.78 & 0.25 & \mycolorbox{ProcessBlue}{0.75} & 0.25 & 0.70 & 0.61 & 0.61 & 0.64 & 0.55 & 0.55 \\
+ &  &  &  & Mistral & 1.00 & 0.79 & 0.35 & \mycolorbox{ProcessBlue}{0.65} & 0.35 & 0.69 & 0.62 & 0.62 & 0.68 & 0.56 & 0.56 \\
+ &  &  &  & Sonnet & 1.00 & 0.86 & 0.24 & \mycolorbox{ProcessBlue}{0.76} & 0.24 & 0.71 & 0.43 & 0.43 & 0.48 & 0.39 & 0.39 \\
+\cline{2-16} \cline{3-16} \cline{4-16}
+ & \multirow[c]{3}{*}{3. 60 $\leq$ PA $<$ 100\% (66\%)} & \multirow[c]{3}{*}{0.16} & \multirow[c]{3}{*}{0.12} & G-Eval & 0.53 & 0.75 & 0.30 & 0.23 & 0.29 & 0.40 & 0.51 & 0.45 & 0.55 & 0.45 & 0.39 \\
+ &  &  &  & Mistral & 0.53 & 0.78 & 0.48 & 0.05 & 0.44 & 0.38 & 0.56 & 0.50 & 0.62 & 0.49 & 0.44 \\
+ &  &  &  & Sonnet & 0.53 & 0.81 & 0.22 & 0.31 & 0.20 & 0.51 & 0.32 & 0.31 & 0.40 & 0.28 & 0.28 \\
+\cline{2-16} \cline{3-16} \cline{4-16}
+ & \multirow[c]{3}{*}{4. PA $<$ 60\% (21\%)} & \multirow[c]{3}{*}{0.17} & \multirow[c]{3}{*}{0.13} & G-Eval & 0.19 & 0.70 & 0.32 & \mycolorbox{LightBlue}{-0.13} & 0.26 & 0.35 & 0.56 & 0.42 & 0.58 & 0.52 & 0.38 \\
+ &  &  &  & Mistral & 0.19 & 0.78 & 0.55 & \mycolorbox{LightBlue}{-0.37} & 0.39 & 0.30 & 0.57 & 0.41 & 0.64 & 0.52 & 0.36 \\
+ &  &  &  & Sonnet & 0.19 & 0.85 & 0.17 & \mycolorbox{LightBlue}{0.02} & 0.17 & 0.50 & 0.40 & 0.31 & 0.45 & 0.37 & 0.28 \\
+
+\cline{1-16} \cline{2-16} \cline{3-16} \cline{4-16}
+\multirow[c]{15}{*}{relevance} & \multirow[c]{3}{*}{1. All (100\%)} & \multirow[c]{3}{*}{0.33} & \multirow[c]{3}{*}{0.26} & G-Eval & 0.40 & 0.74 & \mycolorbox{BurntOrange}{0.25} & 0.15 & 0.25 & 0.37 & \mycolorbox{BurntOrange}{0.53} & 0.47 & 0.59 & 0.47 & 0.41 \\
+ &  &  &  & Mistral & 0.40 & 0.79 & 0.38 & 0.02 & 0.33 & 0.31 & 0.54 & 0.44 & 0.61 & 0.49 & 0.39 \\
+ &  &  &  & Sonnet & 0.40 & 0.79 & 0.35 & 0.05 & 0.31 & 0.38 & 0.39 & 0.37 & 0.48 & 0.36 & 0.33 \\
+\cline{2-16} \cline{3-16} \cline{4-16}
+ & \multirow[c]{3}{*}{2. PA (14\%)} & \multirow[c]{3}{*}{0.38} & \multirow[c]{3}{*}{0.30} & G-Eval & 1.00 & 0.76 & 0.30 & \mycolorbox{ProcessBlue}{0.70} & 0.30 & 0.63 & 0.69 & 0.69 & 0.73 & 0.63 & 0.63 \\
+ &  &  &  & Mistral & 1.00 & 0.80 & 0.43 & \mycolorbox{ProcessBlue}{0.57} & 0.43 & 0.59 & 0.71 & 0.71 & 0.72 & 0.65 & 0.65 \\
+ &  &  &  & Sonnet & 1.00 & 0.77 & 0.36 & \mycolorbox{ProcessBlue}{0.64} & 0.36 & 0.51 & \mycolorbox{Lavender}{0.49} & 0.49 & \mycolorbox{Lavender}{0.60} & 0.45 & 0.45 \\
+\cline{2-16} \cline{3-16} \cline{4-16}
+ & \multirow[c]{3}{*}{3. 60 $\leq$ PA $<$ 100\% (66\%)} & \multirow[c]{3}{*}{0.34} & \multirow[c]{3}{*}{0.26} & G-Eval & 0.40 & 0.74 & 0.25 & 0.16 & 0.25 & 0.38 & 0.53 & 0.47 & 0.60 & 0.47 & 0.41 \\
+ &  &  &  & Mistral & 0.40 & 0.80 & 0.37 & 0.03 & 0.34 & 0.33 & 0.54 & 0.44 & 0.62 & 0.49 & 0.39 \\
+ &  &  &  & Sonnet & 0.40 & 0.80 & 0.34 & 0.07 & 0.32 & 0.37 & 0.39 & 0.37 & 0.49 & 0.36 & 0.34 \\
+\cline{2-16} \cline{3-16} \cline{4-16}
+ & \multirow[c]{3}{*}{4. PA $<$ 60\% (19\%)} & \multirow[c]{3}{*}{0.28} & \multirow[c]{3}{*}{0.22} & G-Eval & -0.09 & 0.69 & 0.18 & \mycolorbox{LightBlue}{-0.27} & 0.22 & 0.33 & 0.40 & 0.31 & 0.42 & 0.38 & 0.27 \\
+ &  &  &  & Mistral & -0.09 & 0.74 & 0.32 & \mycolorbox{LightBlue}{-0.41} & 0.20 & 0.28 & \mycolorbox{Yellow}{0.42} & 0.25 & 0.46 & \mycolorbox{Yellow}{0.40} & 0.22 \\
+ &  &  &  & Sonnet & -0.09 & 0.75 & 0.29 & \mycolorbox{LightBlue}{-0.38} & 0.19 & 0.43 & 0.36 & \mycolorbox{Yellow}{0.29} & 0.40 & 0.35 & \mycolorbox{Yellow}{0.27} \\
+
+\cline{1-16} \cline{2-16} \cline{3-16} \cline{4-16}
+\bottomrule
+\end{tabular}
+\caption{All stratification results for SummEval. Summeval has 3 expert human annotations to select Likert values from 1-5, hence possible values for stratification by percentage agreement (PA) on the median label are 3/3=100 \%, 2/3=66.67\% and 1/3=33.3\%. Hence, we stratify by 100\% agreement, [60-100) and $<$60\%.}
+\label{App:tab:summevalfull}
+\end{table}

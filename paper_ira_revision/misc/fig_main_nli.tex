@@ -1,0 +1,24 @@
+\begin{figure}[ht]
+    \centering
+    \vspace{-1ex}
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \scriptsize \textbf{Sonnet} \\  % Title for the first graph
+        \includegraphics[width=\linewidth]{images/results_sonnet_mnlimatched_kdorff_simulation_no_legend_no_y.pdf}
+        % Optional caption below the graph
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \scriptsize \textbf{Mistral} \\  % Title for the second graph
+        \includegraphics[width=\linewidth]{images/results_mistral_large_mnlimatched_kdorff_simulation_no_legend_no_y.pdf}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \scriptsize \textbf{Llama} \\  % Title for the third graph
+        \includegraphics[width=\linewidth]{images/results_llama31_8b_mnlimatched_kdorff_simulation_no_y.pdf}
+    \end{minipage}
+    \caption{Krippendorff's $\alpha$ (K-$\alpha$) on subsets of MNLI-mismatched with varying  uncertainty, using 3 LLMs -- Sonnet, Mistral, and Llama. As proportion of samples with consistent human labels increases  (towards the right of X-axis), {\color{Blue}HH} agreement is significantly higher than {\color{Red}$\text{H}^w\text{M}^w$}. {\color{Green}$\text{H}^w\text{H}'$} represents the agreement between the human majority and another human annotator ($\text{H}'$).  {\color{Orchid}$\text{H}^w\text{R}^w$} compares the human majority with a random machine evaluator, serving as baseline performance.}\vspace{-5pt}
+    \label{fig:snlikrippallmodels}
+\end{figure}

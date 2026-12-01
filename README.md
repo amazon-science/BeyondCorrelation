@@ -17,9 +17,11 @@ Authors:
 *Welcome to the repository for our paper, which takes a deeper look at how well automatic evaluation methods (like LLM-as-a-Judge) align with human evaluations. If you're using automatic metrics to evaluate generative models, this project is for you!*
 
 ## 📋 What is the problem?
-Automatic evaluation methods, such as LLM-as-a-Judge methods, are often validated by comparing them to human evaluations using correlation scores. However, there's no consensus on which correlation metric to use. 
+Automatic evaluation methods, such as LLM-as-a-Judge methods, are often validated by comparing them to human evaluations using agreement or correlation scores. However, there's no consensus on which metric to use.
 
-This package offers a comprehensive suite to compute various correlation metrics, to help you diagnose issues with the automatic evaluation. 
+This package offers a comprehensive suite to compute various **Inter-Rater Agreement (IRA)** metrics (Krippendorff's $\alpha$, Fleiss's $\kappa$, Randolph's $\kappa$, and percentage agreement) as well as **rank correlation** metrics for ordinal datasets (Spearman's $\rho$ and Kendall's $\tau$), alongside binned Jensen-Shannon divergence ($JS_b$), to help you diagnose issues with automatic evaluation.
+
+> **Terminology note (IRA vs. statistical correlation):** Metrics such as Krippendorff's $\alpha$, Fleiss's $\kappa$, Randolph's $\kappa$, and percentage agreement are **Inter-Rater Agreement (IRA)** metrics designed for multi-rater consistency and chance-adjusted agreement, which are distinct from **statistical correlation** metrics (Pearson's $r$, Spearman's $\rho$, and Kendall's $\tau$; Spearman's $\rho$ and Kendall's $\tau$ are also computed here for ordinal datasets). For a proposed CC BY 4.0 terminology revision of the paper and discussion of statistical correlations under human uncertainty, see [`paper_ira_revision/`](paper_ira_revision/), [`paper_ira_revision/ATTRIBUTION_AND_CHANGES.md`](paper_ira_revision/ATTRIBUTION_AND_CHANGES.md), [`paper_ira_revision/original_to_revised.diff`](paper_ira_revision/original_to_revised.diff), and [upstream Issue #3](https://github.com/amazon-science/BeyondCorrelation/issues/3). Python module names, functions, and CLI flags in `beyond_correlation/` are kept unchanged for backwards compatibility.
 
 ## 🔍 Key Insights from Our Work
 We uncover two critical observations about the relationship between human and machine evaluations:
